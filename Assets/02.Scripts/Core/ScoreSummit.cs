@@ -56,7 +56,7 @@ public class ScoreSummit : MonoBehaviour
 
         nameField.interactable = false;
         summitButton.interactable = false;
-        StartCoroutine(DataSaveLoad.PostScores(nickName, MyScore, IsDone));
+        StartCoroutine(DataSaveLoad.PostScore(MyScore, IsDone));
     }
 
     private void IsDone(bool done)
@@ -82,27 +82,27 @@ public class ScoreSummit : MonoBehaviour
 
     private void Awake()
     {
-        myScoreText.text = MyScore.ToString("#,##0");
-        StartCoroutine(DataSaveLoad.GetScores(se =>
+        StartCoroutine(DataSaveLoad.PostScore(MyScore, _ =>
         {
-            if (se == null)
+            myScoreText.text = MyScore.ToString("#,##0");
+            StartCoroutine(DataSaveLoad.GetScores(se =>
             {
-                return;
-            }
+                se ??= Array.Empty<ScoreEntry>();
+                entries.Clear();
+                ScoreEntry[] destination = new ScoreEntry[10];
+                Array.Copy(se, destination, Mathf.Min(se.Length, 10));
+                entries.AddRange(destination);
+                entries.Sort();
 
-            entries.Clear();
-            ScoreEntry[] destination = new ScoreEntry[10];
-            Array.Copy(se, destination, Mathf.Min(se.Length, 10));
-            entries.AddRange(destination);
-
-            DisplayEntries();
+                DisplayEntries();
+            }));
         }));
     }
 
     private void DisplayEntries()
     {
         var trimed = entries.GetRange(0, 10);
-        namesText.text = string.Join('\n', trimed.Select(e => string.IsNullOrEmpty(e.Name) ? "Mu" : e.Name));
+        namesText.text = string.Join('\n', trimed.Select(e => string.IsNullOrEmpty(e.Name) ? "unknown" : e.Name));
         scoresText.text = string.Join('\n', trimed.Select(e => e.Score.ToString("#,##0")));
     }
 }

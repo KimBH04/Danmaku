@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -10,7 +12,7 @@ public static class DataSaveLoad
     private const string HIGH_SOCRE_KEY = "HIGH_SCORE";
     private const string OPTION_KEY = "OPT";
 
-    private static readonly Lazy<string> API_URL = new(() => Resources.Load<TextAsset>("apiurl").text.Trim());
+    private static readonly Lazy<string> DB_URL = new(() => Resources.Load<TextAsset>("dburl").text);
     private const int TRYCOUNT = 5;
 
     public static int HighScore
@@ -56,48 +58,44 @@ public static class DataSaveLoad
         }
     }
 
-    public static IEnumerator PostScores(string name, int score, Action<bool> onDone)
+    public static IEnumerator PostScore(int score, Action<bool> onDone)
     {
-        string json = JsonConvert.SerializeObject(
-            new ScoreEntry
-            {
-                Name = name,
-                Score = score,
-            }
-        );
-        byte[] body = Encoding.UTF8.GetBytes(json);
-        
-        for (int i = 0; i < TRYCOUNT; i++)
+        string url = DB_URL.Value + "/scores/" + AuthManager.UID + ".json?auth=" + AuthManager.IdToken;
+        UnityWebRequest get = UnityWebRequest.Get(url);
+        yield return get.SendWebRequest();
+
+        if (get.result != UnityWebRequest.Result.Success)
         {
-            using UnityWebRequest req = new(API_URL.Value + "/score", "POST");
-            req.uploadHandler = new UploadHandlerRaw(body);
-            req.downloadHandler = new DownloadHandlerBuffer();
-            req.SetRequestHeader("Content-Type", "application/json");
-            req.timeout = 10;
-
-            yield return req.SendWebRequest();
-            
-            if (req.result == UnityWebRequest.Result.Success)
-            {
-                onDone?.Invoke(true);
-                yield break;
-            }
-
-            Debug.LogWarning($"저장 실패 {i + 1} 회: [{req.responseCode}] {req.downloadHandler.text}");
-            if (!ShouldRetry(req))
-            {
-                break;
-            }
+            onDone?.Invoke(false);
+            yield break;
         }
 
-        onDone?.Invoke(false);
+        string old = get.downloadHandler.text;
+        int best = old.StartsWith('{') ? JsonConvert.DeserializeObject<ScoreEntry>(old).Score : 0;
+        if (score <= best)
+        {
+            onDone?.Invoke(true);
+            yield break;
+        }
+
+        string body = JsonConvert.SerializeObject(new ScoreEntry
+        {
+            Name = AuthManager.Name,
+            Score = score,
+            Time = DateTime.UtcNow.Ticks
+        });
+        UnityWebRequest req = UnityWebRequest.Put(url, body);
+        req.SetRequestHeader("Content-Type", "application/json");
+        yield return req.SendWebRequest();
+
+        onDone?.Invoke(req.result == UnityWebRequest.Result.Success);
     }
 
     public static IEnumerator GetScores(Action<ScoreEntry[]> onDone)
     {
         for (int i = 0; i < TRYCOUNT; i++)
         {
-            using var req = UnityWebRequest.Get(API_URL.Value + "/score");
+            using var req = UnityWebRequest.Get(DB_URL.Value + "/scores.json");
             req.timeout = 10;
 
             yield return req.SendWebRequest();
@@ -105,12 +103,12 @@ public static class DataSaveLoad
             {
                 try
                 {
-                    var list = JsonConvert.DeserializeObject<ScoreEntry[]>(req.downloadHandler.text);
+                    var list = JsonConvert.DeserializeObject<Dictionary<string, ScoreEntry>>(req.downloadHandler.text)
+                        .Values.ToArray();
                     onDone?.Invoke(list ?? Array.Empty<ScoreEntry>());
                 }
-                catch (Exception e)
+                catch
                 {
-                    Debug.LogException(e);
                     onDone?.Invoke(null);
                 }
                 yield break;

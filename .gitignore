@@ -121,6 +121,8 @@ Assets/Plugins/512sounds
 /[Aa]ssets/Plugins/Demigiant/readme_DOTweenPro.txt
 /[Aa]ssets/Plugins/Demigiant/readme_DOTweenPro.txt.meta
 
-# apiurl 숨김
+# api 숨김
 **/apikey.txt
 **/apikey.txt.meta
+**/dburl.txt
+**/dburl.txt.meta
