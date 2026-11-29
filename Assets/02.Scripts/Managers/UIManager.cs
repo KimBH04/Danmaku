@@ -48,6 +48,7 @@ public class UIManager : SingletonBehaviour<UIManager>
 
     [Header("Retry")]
     [SerializeField] private GameObject retryPanel;
+    [SerializeField] private TMP_Text retryText;
 
     private Tween runFillAmount = null;
 
@@ -194,5 +195,10 @@ public class UIManager : SingletonBehaviour<UIManager>
     public void OpenRetryPanel()
     {
         retryPanel.SetActive(true);
+    }
+
+    public void SetRetryText(string bracketText)
+    {
+        retryText.text = bracketText;
     }
 }

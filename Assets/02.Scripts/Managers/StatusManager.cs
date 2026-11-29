@@ -101,6 +101,8 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     /// <summary>파워 소수 값 (currentPower / 100)</summary>
     public float Power => currentPower / 100f;
 
+    private int adCount = 2;
+
     /// <param name="hp">초기 체력 (백분율, 0 ~ <see cref="MAX_HP"/>)</param>
     /// <param name="power">초기 파워 (백분율, 0 ~ <see cref="MAX_POWER"/>)</param>
     public void Initialize(int hp, int power, double multi, string level)
@@ -184,9 +186,22 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     public void Retry()
     {
-        Start();
-        GameManager.Instance.Resume();
-        FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include).transform.position = new Vector3(0f, -7f);
+        if (adCount-- > 0)
+        {
+            Retry();
+        }
+        else
+        {
+            adCount = 2;
+            DummyAds.Instance.ShowInterstitial(Retry);
+        }
+
+        void Retry()
+        {
+            Start();
+            GameManager.Instance.Resume();
+            FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include).transform.position = new Vector3(0f, -7f);
+        }
     }
 
     private void Start()
@@ -210,6 +225,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private void GameOver()
     {
         SaveHighScore();
+        UIManager.Instance.SetRetryText(adCount == 0 ? "계속 하기 (광고 시청)" : $"계속 하기 ({adCount} 회)");
         GameManager.Instance.Pause();
         GameManager.Instance.LoadSceneAdditive("SummitScore");
     }
