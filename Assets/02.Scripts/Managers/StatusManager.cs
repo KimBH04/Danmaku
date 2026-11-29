@@ -225,7 +225,23 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private void GameOver()
     {
         SaveHighScore();
-        UIManager.Instance.SetRetryText(adCount == 0 ? "계속 하기 (광고 시청)" : $"계속 하기 ({adCount} 회)");
+        if (adCount == 0)
+        {
+            if (DummyAds.Instance.IsInterstitialReady())
+            {
+                UIManager.Instance.SetRetryText("계속 하기 (광고 시청)");
+            }
+            else
+            {
+                UIManager.Instance.SetRetryText("광고가 준비되지\n않았습니다.");
+                UIManager.Instance.SetRetryButtonInteractable(false);
+            }
+        }
+        else
+        {
+            UIManager.Instance.SetRetryText($"계속 하기 ({adCount} 회)");
+        }
+
         GameManager.Instance.Pause();
         GameManager.Instance.LoadSceneAdditive("SummitScore");
     }

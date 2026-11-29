@@ -96,6 +96,7 @@ public class GameManager : SingletonBehaviour<GameManager>
 
         // 플레이어가 초기화될 때 LevelRunner의 점수 배율을 읽으므로 러너 다음에 생성
         SpawnPlayer(player);
+        LevelSelector.WatchedAd = false;
 #endregion
     }
 

@@ -1,12 +1,17 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelSelector : MonoBehaviour
 {
     [SerializeField] LevelData[] levels;
     [SerializeField] PlayerData[] playerDatas;
 
+    [SerializeField] GameObject adButton;
+
     private int selectedLevel;
     private int selectedCharacter;
+
+    public static bool WatchedAd { get; set; } = false;
 
     public void SelectLevel(int level)
     {
@@ -37,6 +42,11 @@ public class LevelSelector : MonoBehaviour
         else
         {
             selectedCharacter = character;
+
+            adButton.SetActive(
+                DummyAds.Instance.IsRewardedReady() &&
+                !WatchedAd
+            );
         }
     }
 
@@ -49,6 +59,18 @@ public class LevelSelector : MonoBehaviour
             )
         );
         Debug.Log("시작");
+    }
+
+    public void WatchAd()
+    {
+        DummyAds.Instance.ShowRewarded(earned =>
+        {
+            if (!earned)
+                return;
+            
+            WatchedAd = true;
+            adButton.SetActive(false);
+        });
     }
 
     public void ReturnToTitle()
