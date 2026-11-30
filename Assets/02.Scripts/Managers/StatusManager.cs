@@ -117,7 +117,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     /// <param name="point">더할 체력 (백분율)</param>
     public void AddHP(int point)
     {
-        currentHP = Mathf.Clamp(currentHP + (int)(point * scoreMultiplyer), 0, MAX_HP);
+        currentHP = Mathf.Clamp(currentHP + point, 0, MAX_HP);
         updateHP.Invoke(HP);
     }
 
@@ -207,7 +207,8 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     private void Start()
     {
-        currentHP = Mathf.Clamp(initialHP, 0, MAX_HP);
+        currentHP = LevelSelector.WatchedAd ? MAX_HP : Mathf.Clamp(initialHP, 0, MAX_HP);
+        LevelSelector.WatchedAd = false;
         currentPower = Mathf.Clamp(initialPower, 0, MAX_POWER);
 
         TotalScore = currentScore = 0;

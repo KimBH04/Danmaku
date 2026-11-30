@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
         // 튜토리얼처럼 레벨 없이 플레이어만 만드는 씬에서는 배율 1
         var level = FindFirstObjectByType<LevelRunner>();
         StatusManager.Instance.Initialize(
-            LevelSelector.WatchedAd ? StatusManager.MAX_HP : data.InitialHP,
+            data.InitialHP,
             data.InitialPower,
             level != null ? level.LevelScoreMultiplyer : 1.0,
             level != null ? level.LevelName : string.Empty);
