@@ -56,4 +56,13 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
     }
 
     public void Swipe(Vector2 swipe) => OnSwipe?.Invoke(swipe);
+
+    public void KillCommand(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            StatusManager.Instance.AddHP(-1000);
+            StatusManager.Instance.Hit();
+        }
+    }
 }

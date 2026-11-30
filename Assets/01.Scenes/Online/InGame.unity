@@ -524,6 +524,46 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -427
       objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_ActionId
+      value: 6c8825c3-3398-45a5-a195-4660859d293c
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_ActionName
+      value: 'Player/Kill[/Keyboard/0]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 36106423}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: KillCommand
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: InGameInputHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3947972786093366734, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
       propertyPath: m_fontSize
       value: 24
@@ -687,6 +727,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &36106423 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1386433512164173022, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+  m_PrefabInstance: {fileID: 36106420}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cadca8b4f29eaf0479fb522ee88eda54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputHandler
 --- !u!1 &39570686
 GameObject:
   m_ObjectHideFlags: 0
