@@ -68,6 +68,7 @@ public class LevelSelector : MonoBehaviour
             if (!earned)
                 return;
             
+            AdState.Instance.Count("rewarded");
             WatchedAd = true;
             adButton.SetActive(false);
         });

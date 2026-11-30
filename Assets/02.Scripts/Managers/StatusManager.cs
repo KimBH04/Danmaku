@@ -193,6 +193,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         else
         {
             adCount = 2;
+            AdState.Instance.Count("interstitial");
             DummyAds.Instance.ShowInterstitial(Retry);
         }
 

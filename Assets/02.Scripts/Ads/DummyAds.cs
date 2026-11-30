@@ -17,6 +17,7 @@ public class DummyNetwork
     [Range(0f, 1f)] public float fillRate;         // 광고를 채워 줄 확률
 }
 
+[RequireComponent(typeof(AdState))]
 public class DummyAds : MonoBehaviour
 {
     public static DummyAds Instance;
