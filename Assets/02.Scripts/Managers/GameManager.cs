@@ -81,42 +81,11 @@ public class GameManager : SingletonBehaviour<GameManager>
         SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
     }
 
-    public IEnumerator LoadInGameScene(LevelData level, PlayerData player)
+    public IEnumerator LoadInGameScene()
     {
         const string INGAME = "InGame";
         var loadingScene = SceneManager.LoadSceneAsync(INGAME);
         yield return loadingScene;
-
-#region 인게임 오브젝트 생성
-        var runnerObj = new GameObject("Runner");
-
-        runnerObj
-            .AddComponent<LevelRunner>()
-            .Initialize(level);
-
-        // 플레이어가 초기화될 때 LevelRunner의 점수 배율을 읽으므로 러너 다음에 생성
-        SpawnPlayer(player);
-#endregion
-    }
-
-    /// <summary>
-    /// 플레이어 오브젝트를 만들어 시작 위치 (0, -7)에 둡니다. (인게임과 튜토리얼이 함께 사용)
-    /// </summary>
-    public static PlayerController SpawnPlayer(PlayerData player)
-    {
-        var playerObj = new GameObject("Player");
-
-        var controller = playerObj.AddComponent<PlayerController>();
-        controller.Initialize(player);
-
-        playerObj
-            .AddComponent<PlayerAnimation>()
-            .GetComponent<Animator>()
-            .runtimeAnimatorController = player.AniCon;
-
-        playerObj.transform.position = new Vector3(0f, -7f);
-
-        return controller;
     }
 
     public void ApplySettings(Settings settings)
