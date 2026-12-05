@@ -86,11 +86,6 @@ public class StatusManagerEditor : Editor
             {
                 status.TryUsePower();
             }
-
-            if (GUILayout.Button("반폭탄 (Power -0.5)"))
-            {
-                status.TryUseSemiPower();
-            }
         }
 
         // 남은 체력과 상관없이 바로 게임 오버 (체력 0에서 피격 → 0 미만)

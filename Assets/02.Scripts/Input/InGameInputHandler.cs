@@ -8,7 +8,6 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
     public event UnityAction<Vector2> OnMove;
     public bool IsSlowMoving { get; private set; }
     public event UnityAction OnUseBomb;
-    public event UnityAction OnUseSemiBomb;
     public event UnityAction<Vector2> OnSwipe;
 
     [SerializeField] private UnityEvent<bool> IsMoving;
@@ -30,14 +29,6 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
         if (callback.started)
         {
             OnUseBomb?.Invoke();
-        }
-    }
-
-    public void InvokeOnUseSemiBomb(InputAction.CallbackContext callback)
-    {
-        if (callback.started)
-        {
-            OnUseSemiBomb?.Invoke();
         }
     }
 

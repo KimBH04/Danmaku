@@ -18,7 +18,6 @@ public class PlayerController : MonoBehaviour
     private Rect deadzone = new(0f, 0f, 0f, 0f);
 
     private bool usedBomb = false;
-    private bool usedSemiBomb = false;
     private bool bombCooldown = true;
     private bool alive = true;
     private bool isInvisibility = false;
@@ -48,7 +47,6 @@ public class PlayerController : MonoBehaviour
 
         InGameInputHandler.Instance.OnMove += Move;
         InGameInputHandler.Instance.OnUseBomb += Bomb;
-        InGameInputHandler.Instance.OnUseSemiBomb += SemiBomb;
 
         StatusManager.Instance.UpdatePower += p  => power = Mathf.RoundToInt(p * 100f) / 100;
         StatusManager.Instance.OnPlayerHit += () => isInvisibility = true;
@@ -107,14 +105,9 @@ public class PlayerController : MonoBehaviour
                 BulletManager.Instance.BurstChain(data.PlayerSpell.Bursts, transform, null);
                 SetInvisivility(300);
             }
-            else if (usedSemiBomb && StatusManager.Instance.TryUseSemiPower())
-            {
-                SetInvisivility(300);
-            }
         }
 
         usedBomb = false;
-        usedSemiBomb = false;
     }
 
     private void InhaleItem()
@@ -158,18 +151,7 @@ public class PlayerController : MonoBehaviour
 
     private void Bomb()
     {
-        if (!usedSemiBomb)
-        {
-            usedBomb = true;
-        }
-    }
-
-    private void SemiBomb()
-    {
-        if (!usedBomb)
-        {
-            usedSemiBomb = true;
-        }
+        usedBomb = true;
     }
 
     private void Attack()

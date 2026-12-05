@@ -281,26 +281,6 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         return true;
     }
 
-    public bool TryUseSemiPower()
-    {
-        if (currentPower < 50)
-        {
-            return false;
-        }
-
-        currentPower -= 50;
-        updatePower.Invoke(Power);
-        onUseBomb.Invoke();
-
-        if (hitBombCoroutine != null)
-        {
-            StopCoroutine(hitBombCoroutine);
-            hitBombCoroutine = null;
-        }
-
-        return true;
-    }
-
     private void OnDisable()
     {
         SaveHighScore();
