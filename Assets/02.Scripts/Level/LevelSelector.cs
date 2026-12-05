@@ -13,6 +13,20 @@ public class LevelSelector : MonoBehaviour
 
     public static bool WatchedAd { get; set; } = false;
 
+    /// <summary>마지막으로 확정(Confirm)한 레벨 데이터. 아직 확정 전이면 null</summary>
+    public static LevelData SelectedLevelData { get; private set; }
+
+    /// <summary>마지막으로 확정(Confirm)한 플레이어 데이터. 아직 확정 전이면 null</summary>
+    public static PlayerData SelectedPlayerData { get; private set; }
+
+    // 도메인 리로드가 꺼져 있으므로 플레이 세션마다 정적 상태 초기화
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        SelectedLevelData = null;
+        SelectedPlayerData = null;
+    }
+
     public void SelectLevel(int level)
     {
         Debug.Log(level switch
@@ -52,10 +66,13 @@ public class LevelSelector : MonoBehaviour
 
     public void Confirm()
     {
+        SelectedLevelData = levels[selectedLevel];
+        SelectedPlayerData = playerDatas[selectedCharacter];
+
         GameManager.Instance.StartCoroutine(
             GameManager.Instance.LoadInGameScene(
-                levels[selectedLevel],
-                playerDatas[selectedCharacter]
+                SelectedLevelData,
+                SelectedPlayerData
             )
         );
         Debug.Log("시작");
