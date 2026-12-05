@@ -53,8 +53,11 @@ public class PlayerController : MonoBehaviour
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
         hp = data.InitialHP;
-        power = data.InitialPower / 100;
+        power = data.InitialPower;
         attacks = data.PlayerAttacks.ToArray();
+
+        UIManager.Instance.SetHPSlider(hp / 100f);
+        UIManager.Instance.SetPowerSlider(power / 100f);
 
         var deadzoneTr = GameObject.Find("Deadzone").transform;
         Vector2 min = deadzoneTr.Find("Min").position;
@@ -65,7 +68,7 @@ public class PlayerController : MonoBehaviour
         InGameInputHandler.Instance.OnUseBomb += Bomb;
 
         OnHPChanged += hp => UIManager.Instance.SetHPSlider(hp / 100f);
-        OnPowerChanged += power => UIManager.Instance.SetPowerSlider(power);
+        OnPowerChanged += power => UIManager.Instance.SetPowerSlider(power / 100f);
     }
 
     private void FixedUpdate()
@@ -189,7 +192,7 @@ public class PlayerController : MonoBehaviour
         }
 
         atkCooldown = 5;
-        BulletManager.Instance.BulletPatternChain(attacks[power].BulletPatterns, transform);
+        BulletManager.Instance.BulletPatternChain(attacks[power / 100].BulletPatterns, transform);
         AudioManager.Instance.PlayOneShotSFX(Kind.PlayerShot);
     }
 
