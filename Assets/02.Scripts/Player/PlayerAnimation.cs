@@ -22,6 +22,12 @@ public class PlayerAnimation : MonoBehaviour
         animator = GetComponent<Animator>();
         controller = GetComponent<PlayerController>();
 
+        // 레벨 셀렉터에서 확정한 플레이어의 애니메이터 컨트롤러 적용 (없으면 기존 컨트롤러 유지)
+        if (LevelSelector.SelectedPlayerData != null)
+        {
+            animator.runtimeAnimatorController = LevelSelector.SelectedPlayerData.AniCon;
+        }
+
         hitpoint = GameObject.Find("HitPoint");
         hitpoint.transform.parent = transform;
         hitpoint.transform.localPosition = Vector3.zero + Vector3.back * 4;
