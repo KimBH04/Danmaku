@@ -53,17 +53,23 @@ public class PlayerAnimation : MonoBehaviour
 
     private void OnInvisibility(int duration)
     {
-        sprite.DOFade(0.5f, 0.5f)
+        float fadeTime = 0.1f;
+        float time = duration / 60f - 0.5f;
+        int loop = Mathf.FloorToInt(time / fadeTime);
+        sprite.DOFade(0.8f, 0.5f)
             .OnComplete(() =>
-                sprite.DOFade(1f, 0f)
-                    .SetDelay(duration / 60f)
+                sprite.DOFade(0.1f, fadeTime)
+                    .SetEase(Ease.Linear)
+                    .SetLoops(loop, LoopType.Yoyo)
+                    .SetDelay(time - loop)
+                    .OnComplete(() => sprite.color = Color.white)
             );
     }
 
     private void OnDieAnimation()
     {
-        scaleTween = transform.DOScale(new Vector3(0f, 2f, 1f), 0.5f).SetAutoKill(false);
-        sprite.DOFade(0f, 0.5f).SetAutoKill(false);
+        scaleTween = transform.DOScale(new Vector3(0f, 2f, 1f), 0.3f).SetAutoKill(false);
+        sprite.DOFade(0f, 0.3f).SetAutoKill(false);
     }
 
     private void OnDieAnimationPlayback()

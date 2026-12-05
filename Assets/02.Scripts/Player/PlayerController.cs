@@ -233,8 +233,10 @@ public class PlayerController : MonoBehaviour
             if (hp < 0)
             {
                 StatusManager.GameOver();
+                hp = data.InitialHP;
+                OnHPChanged?.Invoke(hp);
             }
-            else
+            //else
             {
                 transform.position = new(0f, -7f);
                 power = data.InitialPower;
