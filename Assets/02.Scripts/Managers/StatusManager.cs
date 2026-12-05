@@ -9,12 +9,6 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     /// <summary>파워 최대치 (백분율, 500 = 5.00)</summary>
     public const int MAX_POWER = 500;
     
-    // 체력을 100으로 나눈 소수 값(0 ~ 5)을 전달
-    [SerializeField] private UnityEvent<float> updateHP;
-
-    // 파워를 100으로 나눈 소수 값(0 ~ 5)을 전달
-    [SerializeField] private UnityEvent<float> updatePower;
-
     [SerializeField] private UnityEvent<int> updateCurrentScore;
 
     [SerializeField] private UnityEvent<int> updateHighScore;
@@ -26,18 +20,6 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     [SerializeField] private UnityEvent onPlayerDie;
 
     [SerializeField] private UnityEvent onGameOver;
-
-    public event UnityAction<float> UpdateHP
-    {
-        add => updateHP.AddListener(value);
-        remove => updateHP.RemoveListener(value);
-    }
-
-    public event UnityAction<float> UpdatePower
-    {
-        add => updatePower.AddListener(value);
-        remove => updatePower.RemoveListener(value);
-    }
 
     public event UnityAction<int> UpdateCurrentScore
     {
@@ -75,57 +57,22 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         remove => onGameOver.RemoveListener(value);
     }
 
-    // 백분율 정수 (100 = 1.00)
-    private int currentHP = MAX_HP;
-    // 백분율 정수 (100 = 1.00)
-    private int currentPower = MAX_POWER;
-
-    private int currentScore = 0;
-    private int highScore = 0;
+    private static int currentScore = 0;
+    private static int highScore = 0;
 
     private double scoreMultiplyer;
     private string levelName;
 
     public static int TotalScore { get; private set; }
+    public static bool IsPlayerDie { get; private set; } = false;
 
-    public bool IsPlayerDie => currentHP < 0;
+    private static int adCount = 2;
 
-    private Coroutine hitBombCoroutine = null;
-
-    private int initialHP = -1;
-    private int initialPower = -1;
-
-    /// <summary>체력 소수 값 (currentHP / 100)</summary>
-    public float HP => currentHP / 100f;
-
-    /// <summary>파워 소수 값 (currentPower / 100)</summary>
-    public float Power => currentPower / 100f;
-
-    private int adCount = 2;
-
-    /// <param name="hp">초기 체력 (백분율, 0 ~ <see cref="MAX_HP"/>)</param>
-    /// <param name="power">초기 파워 (백분율, 0 ~ <see cref="MAX_POWER"/>)</param>
-    public void Initialize(int hp, int power, double multi, string level)
+    public void Initialize(double multi, string level)
     {
         TotalScore = 0;
-        initialHP = hp;
-        initialPower = power;
         scoreMultiplyer = multi;
         levelName = level;
-    }
-
-    /// <param name="point">더할 체력 (백분율)</param>
-    public void AddHP(int point)
-    {
-        currentHP = Mathf.Clamp(currentHP + point, 0, MAX_HP);
-        updateHP.Invoke(HP);
-    }
-
-    /// <param name="power">더할 파워 (백분율)</param>
-    public void AddPower(int power)
-    {
-        currentPower = Mathf.Clamp(currentPower + power, 0, MAX_POWER);
-        updatePower.Invoke(Power);
     }
 
     public void AddScore(int point)
@@ -144,44 +91,12 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     public void CalculateResultScore(int stageID)
     {
-        var hp = currentHP * 10;
-        var power = currentPower * 10;
         var stage = stageID * 10000;
-        var total = (int)((hp + power + stage) * scoreMultiplyer);
+        var total = (int)(stage * scoreMultiplyer);
         AddScore(total);
 
-        UIManager.Instance.SetHPResultScore(hp);
-        UIManager.Instance.SetPowerResultScore(power);
         UIManager.Instance.SetStageResultScore(stage);
         UIManager.Instance.SetLevelResultScore(levelName, scoreMultiplyer, total);
-    }
-
-    public void Hit()
-    {
-        hitBombCoroutine ??= StartCoroutine(HitBomb());
-        onPlayerHit.Invoke();
-
-        AudioManager.Instance.PlayOneShotSFX(Kind.PlayerHit);
-
-        System.Collections.IEnumerator HitBomb()
-        {
-            yield return new WaitForFixedFrame(18);
-            currentHP -= 100;
-            updateHP.Invoke(HP);
-            hitBombCoroutine = null;
-
-            onPlayerDie.Invoke();
-            if (currentHP < 0)
-            {
-                GameOver();
-                onGameOver.Invoke();
-            }
-            else
-            {
-                currentPower = initialPower;
-                updatePower.Invoke(Power);
-            }
-        }
     }
 
     public void Retry()
@@ -207,15 +122,9 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     private void Start()
     {
-        currentHP = LevelSelector.WatchedAd ? MAX_HP : Mathf.Clamp(initialHP, 0, MAX_HP);
-        LevelSelector.WatchedAd = false;
-        currentPower = Mathf.Clamp(initialPower, 0, MAX_POWER);
-
         TotalScore = currentScore = 0;
         highScore = DataSaveLoad.HighScore;
-
-        updateHP.Invoke(HP);
-        updatePower.Invoke(Power);
+        IsPlayerDie = false;
 
         updateCurrentScore.Invoke(currentScore);
         UIManager.Instance.SetHighScoreText(highScore);
@@ -224,8 +133,10 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     /// <summary>
     /// 체력이 모두 소진되면 게임을 멈추고 결과창을 띄웁니다.
     /// </summary>
-    private void GameOver()
+    public static void GameOver()
     {
+        IsPlayerDie = true;
+
         SaveHighScore();
         if (adCount == 0)
         {
@@ -251,7 +162,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     /// <summary>
     /// 저장된 최고 점수보다 높을 때만 저장합니다. (Initialize 전이라 highScore가 0이어도 기존 기록 보존)
     /// </summary>
-    private void SaveHighScore()
+    private static void SaveHighScore()
     {
         if (highScore > DataSaveLoad.HighScore)
         {
@@ -259,33 +170,9 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         }
     }
 
-    public bool TryUsePower()
-    {
-        if (currentPower < 100)
-        {
-            return false;
-        }
-
-        currentPower -= 100;
-        updatePower.Invoke(Power);
-        onUseBomb.Invoke();
-        AudioManager.Instance.PlayOneShotSFX(Kind.Bomb);
-        Camera.main.DOShakePosition(3f, 0.2f, 100);
-
-        if (hitBombCoroutine != null)
-        {
-            StopCoroutine(hitBombCoroutine);
-            hitBombCoroutine = null;
-        }
-        
-        return true;
-    }
-
     private void OnDisable()
     {
         SaveHighScore();
-        updateHP.RemoveAllListeners();
-        updatePower.RemoveAllListeners();
         updateCurrentScore.RemoveAllListeners();
         updateHighScore.RemoveAllListeners();
         onPlayerHit.RemoveAllListeners();
@@ -295,8 +182,6 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private void OnDestroy()
     {
         SaveHighScore();
-        updateHP.RemoveAllListeners();
-        updatePower.RemoveAllListeners();
         updateCurrentScore.RemoveAllListeners();
         updateHighScore.RemoveAllListeners();
         onPlayerHit.RemoveAllListeners();
@@ -306,8 +191,6 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private void OnApplicationQuit()
     {
         SaveHighScore();
-        updateHP.RemoveAllListeners();
-        updatePower.RemoveAllListeners();
         updateCurrentScore.RemoveAllListeners();
         updateHighScore.RemoveAllListeners();
         onPlayerHit.RemoveAllListeners();

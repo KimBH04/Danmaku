@@ -27,7 +27,7 @@ public class ScoreSummit : MonoBehaviour
 
     public void ReturnButton()
     {
-        if (StatusManager.Instance.IsPlayerDie)
+        if (StatusManager.IsPlayerDie)
         {
             UIManager.Instance.OpenRetryPanel();
             summitPanelAnimation.onRewind.AddListener(

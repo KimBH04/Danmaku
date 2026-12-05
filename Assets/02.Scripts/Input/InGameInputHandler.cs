@@ -52,8 +52,9 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
     {
         if (context.started)
         {
-            StatusManager.Instance.AddHP(-1000);
-            StatusManager.Instance.Hit();
+            var p = GameObject.Find("Player").GetComponent<PlayerController>();
+            p.AddHP(-1000);
+            p.Hit();
         }
     }
 }

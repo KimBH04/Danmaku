@@ -2,20 +2,17 @@ using System.Collections;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem.OnScreen;
 using UnityEngine.UI;
 
 /// <summary>
 /// 튜토리얼 씬을 진행합니다. 이동 → 슬로우 → 봄 순서로 안내하고, 단계를 해내면 다음 단계로 넘어갑니다.<br/>
-/// 레벨 없이 플레이어만 만들며, 피격돼도 체력이 줄지 않습니다.
+/// 씬에 놓인 플레이어(PlayerController)의 체력·파워를 직접 다루며, 피격돼도 체력이 줄지 않습니다.
 /// </summary>
 public class TutorialRunner : MonoBehaviour
 {
     // 단계 설명 아래에 붙이는 키보드 조작 안내
     private const string KEYBOARD_HINT = "\n<size=80%>키보드: {0}</size>";
-
-    [SerializeField] private PlayerData playerData;
 
     [Header("Step")]
     [SerializeField, Tooltip("이동 단계를 마치려면 움직여야 하는 고정 프레임 수")]
@@ -37,24 +34,37 @@ public class TutorialRunner : MonoBehaviour
     [SerializeField] private TMP_Text exitButtonText;
 
     private Transform player;
+    private PlayerController controller;
+
+    // PlayerController 이벤트로 받은 마지막 체력·파워 (백분율)
+    private int lastHP = -1;
+    private int lastPower = -1;
+
+    // 봄 단계에서 봄을 썼는지
+    private bool isBombed = false;
 
     // 지금 단계에서 써야 할 조작 UI를 강조하는 트윈
     private Tween highlight;
 
     private void Awake()
     {
-        // StatusManager.Start가 플레이어의 초기 체력·파워를 적용하도록 모든 Start보다 먼저 생성
         player = GameObject.Find("Player").transform;
+        controller = player.GetComponent<PlayerController>();
     }
 
     private IEnumerator Start()
     {
-        StatusManager.Instance.OnPlayerDie += KeepHP;
+        controller.OnHPChanged += KeepHP;
+        controller.OnPowerChanged += CheckBomb;
 
         SetGuide("튜토리얼", "기본 조작을 익혀 볼게요.", 0f);
 
         // 안내를 읽을 시간 (그동안 UIManager.Start가 설정에 맞춰 조작 UI를 켜고 끔)
         yield return new WaitForFixedFrame(90);
+
+        // 현재 체력·파워를 한 번 받아 기준값으로 삼음 (PlayerController.Start가 끝난 뒤라 초기값이 들어 있음)
+        controller.AddHP(0);
+        controller.AddPower(0);
 
         bool isStick = GameManager.Instance.GameSettings.Mode == Settings.MovementInputMode.Stick;
         SetGuide(
@@ -90,10 +100,10 @@ public class TutorialRunner : MonoBehaviour
 
     private void OnDestroy()
     {
-        var status = StatusManager.ExistingInstance;
-        if (status != null)
+        if (controller != null)
         {
-            status.OnPlayerDie -= KeepHP;
+            controller.OnHPChanged -= KeepHP;
+            controller.OnPowerChanged -= CheckBomb;
         }
     }
 
@@ -118,22 +128,14 @@ public class TutorialRunner : MonoBehaviour
     // 탄막을 펼쳐 두고 봄을 쓸 때까지 기다림
     private IEnumerator BombStep()
     {
-        var status = StatusManager.Instance;
-
-        // 봄 1개(파워 1.00)는 쓸 수 있게 채움
-        int lack = 100 - Mathf.RoundToInt(status.Power * 100f);
-        if (lack > 0)
-        {
-            status.AddPower(lack);
-        }
+        // 봄 1개(파워 1.00)는 쓸 수 있게 채움 (최대치에서 잘리므로 넉넉히 더해도 됨)
+        controller.AddPower(100);
 
         // 탄막이 펼쳐지는 자리에 있다가 맞지 않도록 시작 위치로 되돌림
         // (피격 후 부활 무적 동안에는 봄을 쓸 수 없어서, 맞으면 봄 안내가 먹히지 않는 것처럼 보임)
         player.position = new Vector3(0f, -7f);
 
-        bool isBombed = false;
-        UnityAction onBomb = () => isBombed = true;
-        status.OnUseBomb += onBomb;
+        isBombed = false;
 
         // 멈출 체인은 yield return 하지 않고 매 프레임 확인 (Enemy.Run과 같은 방식)
         var chain = BulletManager.Instance.BurstChain(bombStepBursts, bombStepPresenter, null);
@@ -143,7 +145,6 @@ public class TutorialRunner : MonoBehaviour
         }
 
         BulletManager.Instance.StopCoroutine(chain);
-        status.OnUseBomb -= onBomb;
     }
 
     // 단계를 마치면 진행도를 채운 채 잠시 기다린 뒤 다음 단계로
@@ -155,8 +156,28 @@ public class TutorialRunner : MonoBehaviour
     }
 
     // 튜토리얼에서는 피격으로 잃은 체력을 바로 돌려줌
-    // (StatusManager가 OnPlayerDie 직후에 게임 오버를 판정하므로, 그 전에 회복돼 게임 오버가 되지 않음)
-    private void KeepHP() => StatusManager.Instance.AddHP(100);
+    // (PlayerController.Hit가 OnHPChanged 직후에 게임 오버를 판정하므로, 그 전에 회복돼 게임 오버가 되지 않음)
+    private void KeepHP(int hp)
+    {
+        if (lastHP >= 0 && hp < lastHP)
+        {
+            int lost = lastHP - hp;
+            lastHP = hp;
+            controller.AddHP(lost);   // 다시 OnHPChanged → lastHP 갱신
+            return;
+        }
+        lastHP = hp;
+    }
+
+    // 봄은 파워를 정확히 1.00(100) 소모하므로, 그만큼 줄어들면 봄을 쓴 것으로 봄
+    private void CheckBomb(int power)
+    {
+        if (lastPower >= 0 && lastPower - power == 100)
+        {
+            isBombed = true;
+        }
+        lastPower = power;
+    }
 
     private void SetGuide(string step, string description, float progress)
     {

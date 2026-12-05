@@ -62,12 +62,8 @@ public class UIManager : SingletonBehaviour<UIManager>
         if (ExistingInstance == this)
         {
             var status = StatusManager.Instance;
-            status.UpdateHP += SetHPSlider;
-            status.UpdatePower += SetPowerSlider;
             status.UpdateCurrentScore += SetScoreText;
             status.UpdateHighScore += SetHighScoreText;
-
-            status.UpdatePower += p => bombButtons.ForEach(b => b.interactable = p >= 1f);
         }
     }
 
@@ -78,8 +74,6 @@ public class UIManager : SingletonBehaviour<UIManager>
         var status = StatusManager.ExistingInstance;
         if (status != null)
         {
-            status.UpdateHP -= SetHPSlider;
-            status.UpdatePower -= SetPowerSlider;
             status.UpdateCurrentScore -= SetScoreText;
             status.UpdateHighScore -= SetHighScoreText;
         }
@@ -108,6 +102,11 @@ public class UIManager : SingletonBehaviour<UIManager>
         rSlowAbove.SetActive(slowUp);
         lBombAbove.SetActive(!slowUp);
         rBombAbove.SetActive(!slowUp);
+    }
+
+    public void SetBombButton(bool active)
+    {
+        bombButtons.ForEach(b => b.gameObject.SetActive(active));
     }
 
     /// <param name="hp">체력 소수 값 (0 ~ 5)</param>
