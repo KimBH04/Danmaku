@@ -44,7 +44,7 @@ public class TutorialRunner : MonoBehaviour
     private void Awake()
     {
         // StatusManager.Start가 플레이어의 초기 체력·파워를 적용하도록 모든 Start보다 먼저 생성
-        player = GameManager.SpawnPlayer(playerData).transform;
+        player = GameObject.Find("Player").transform;
     }
 
     private IEnumerator Start()
