@@ -37,6 +37,12 @@ public class PlayerController : MonoBehaviour
     /// <summary>파워 개수가 바뀔 때 호출. 인자: 현재 파워 개수</summary>
     public event UnityAction<int> OnPowerChanged;
 
+    public event UnityAction OnUseBomb;
+
+    public event UnityAction OnPlayerHit;
+
+    public event UnityAction OnPlayerDie;
+
     private void Start()
     {
         // 레벨 셀렉터에서 확정한 플레이어 데이터 (없으면 직렬화된 값 사용)
@@ -111,6 +117,18 @@ public class PlayerController : MonoBehaviour
                 Debug.Log("펑");
                 BulletManager.Instance.BulletClearing(transform.position);
                 BulletManager.Instance.BurstChain(data.PlayerSpell.Bursts, transform, null);
+
+                AudioManager.Instance.PlayOneShotSFX(Kind.Bomb);
+                Camera.main.DOShakePosition(3f, 0.2f, 100);
+
+                if (hitBombCoroutine != null)
+                {
+                    StopCoroutine(hitBombCoroutine);
+                    hitBombCoroutine = null;
+                }
+
+                OnUseBomb?.Invoke();
+
                 SetInvisivility(300);
             }
         }
@@ -195,19 +213,22 @@ public class PlayerController : MonoBehaviour
     public void Hit()
     {
         hitBombCoroutine ??= StartCoroutine(HitBomb());
-
+        AudioManager.Instance.PlayOneShotSFX(Kind.PlayerHit);
+        OnPlayerHit?.Invoke();
 
         IEnumerator HitBomb()
         {
-            AudioManager.Instance.PlayOneShotSFX(Kind.PlayerHit);
             yield return new WaitForFixedFrame(18);
             hp -= 100;
             OnHPChanged?.Invoke(hp);
+
+            OnPlayerDie?.Invoke();
+
             hitBombCoroutine = null;
 
             if (hp < 0)
             {
-                // TODO: 게임 오버 처리
+                transform.position = new(0f, -7f);
             }
             else
             {
@@ -226,14 +247,6 @@ public class PlayerController : MonoBehaviour
 
         power -= 100;
         OnPowerChanged?.Invoke(power);
-        AudioManager.Instance.PlayOneShotSFX(Kind.Bomb);
-        Camera.main.DOShakePosition(3f, 0.2f, 100);
-
-        if (hitBombCoroutine != null)
-        {
-            StopCoroutine(hitBombCoroutine);
-            hitBombCoroutine = null;
-        }
 
         return true;
     }

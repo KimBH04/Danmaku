@@ -34,9 +34,9 @@ public class PlayerAnimation : MonoBehaviour
 
         InGameInputHandler.Instance.OnMove += ChangeAnimationOnMove;
 
-        StatusManager.Instance.OnUseBomb += OnDieAnimationInterrupter;
-        StatusManager.Instance.OnPlayerHit += OnDieAnimation;
-        StatusManager.Instance.OnPlayerDie += OnDieAnimationPlayback;
+        controller.OnUseBomb += OnDieAnimationInterrupter;
+        controller.OnPlayerHit += OnDieAnimation;
+        controller.OnPlayerDie += OnDieAnimationPlayback;
 
         controller.OnInvisibility += OnInvisibility;
     }
