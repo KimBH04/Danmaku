@@ -1,17 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
+    private const int MAX_HP = 500;
+    private const int MAX_POWER = 500;
+
     [SerializeField] private PlayerData data;
 
     private float speed;
     private float slowSpeed;
-    private BurstData[] attacks;
+    private int hp = 0;
     private int power = 0;
+    private BurstData[] attacks;
 
     private Vector2 move;
 
@@ -27,6 +32,10 @@ public class PlayerController : MonoBehaviour
     private int atkCooldown = 0;
 
     public event UnityAction<int> OnInvisibility;
+    /// <summary>체력이 바뀔 때 호출. 인자: 현재 체력</summary>
+    public event UnityAction<int> OnHPChanged;
+    /// <summary>파워 개수가 바뀔 때 호출. 인자: 현재 파워 개수</summary>
+    public event UnityAction<int> OnPowerChanged;
 
     private void Start()
     {
@@ -37,8 +46,9 @@ public class PlayerController : MonoBehaviour
         }
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
-        attacks = data.PlayerAttacks.ToArray();
+        hp = data.InitialHP;
         power = data.InitialPower / 100;
+        attacks = data.PlayerAttacks.ToArray();
 
         var deadzoneTr = GameObject.Find("Deadzone").transform;
         Vector2 min = deadzoneTr.Find("Min").position;
@@ -48,10 +58,8 @@ public class PlayerController : MonoBehaviour
         InGameInputHandler.Instance.OnMove += Move;
         InGameInputHandler.Instance.OnUseBomb += Bomb;
 
-        StatusManager.Instance.UpdatePower += p  => power = Mathf.RoundToInt(p * 100f) / 100;
-        StatusManager.Instance.OnPlayerHit += () => isInvisibility = true;
-        StatusManager.Instance.OnPlayerDie += () => SetInvisivility(300);
-        StatusManager.Instance.OnPlayerDie += () => transform.position = new Vector2(0f, -7f);
+        OnHPChanged += hp => UIManager.Instance.SetHPSlider(hp / 100f);
+        OnPowerChanged += power => UIManager.Instance.SetPowerSlider(power);
     }
 
     private void FixedUpdate()
@@ -65,7 +73,7 @@ public class PlayerController : MonoBehaviour
             
             if (!isInvisibility)
             {
-                StatusManager.Instance.Hit();
+                Hit();
                 alive = false;
             }
         }
@@ -98,7 +106,7 @@ public class PlayerController : MonoBehaviour
     {
         if (bombCooldown)
         {
-            if (usedBomb && StatusManager.Instance.TryUsePower())
+            if (usedBomb && TryUsePower())
             {
                 Debug.Log("펑");
                 BulletManager.Instance.BulletClearing(transform.position);
@@ -129,7 +137,7 @@ public class PlayerController : MonoBehaviour
                 bullet.IsAlive = false;
                 if (bullet.Data.Tag == BulletTag.Power)
                 {
-                    StatusManager.Instance.AddPower(1);
+                    AddPower(1);
                     StatusManager.Instance.AddScore(100);
                 }
                 else
@@ -164,6 +172,70 @@ public class PlayerController : MonoBehaviour
         atkCooldown = 5;
         BulletManager.Instance.BulletPatternChain(attacks[power].BulletPatterns, transform);
         AudioManager.Instance.PlayOneShotSFX(Kind.PlayerShot);
+    }
+
+    // ───── StatusManager에서 복사한 로직 ─────
+
+    private Coroutine hitBombCoroutine = null;
+
+    /// <param name="point">더할 체력 (백분율)</param>
+    public void AddHP(int point)
+    {
+        hp = Mathf.Clamp(hp + point, 0, MAX_HP);
+        OnHPChanged?.Invoke(hp);
+    }
+
+    /// <param name="power">더할 파워 (백분율)</param>
+    public void AddPower(int power)
+    {
+        this.power = Mathf.Clamp(this.power + power, 0, MAX_POWER);
+        OnPowerChanged?.Invoke(this.power);
+    }
+
+    public void Hit()
+    {
+        hitBombCoroutine ??= StartCoroutine(HitBomb());
+
+
+        IEnumerator HitBomb()
+        {
+            AudioManager.Instance.PlayOneShotSFX(Kind.PlayerHit);
+            yield return new WaitForFixedFrame(18);
+            hp -= 100;
+            OnHPChanged?.Invoke(hp);
+            hitBombCoroutine = null;
+
+            if (hp < 0)
+            {
+                // TODO: 게임 오버 처리
+            }
+            else
+            {
+                power = data.InitialPower;
+                OnPowerChanged?.Invoke(power);
+            }
+        }
+    }
+
+    public bool TryUsePower()
+    {
+        if (power < 100)
+        {
+            return false;
+        }
+
+        power -= 100;
+        OnPowerChanged?.Invoke(power);
+        AudioManager.Instance.PlayOneShotSFX(Kind.Bomb);
+        Camera.main.DOShakePosition(3f, 0.2f, 100);
+
+        if (hitBombCoroutine != null)
+        {
+            StopCoroutine(hitBombCoroutine);
+            hitBombCoroutine = null;
+        }
+
+        return true;
     }
 
     private void SetInvisivility(int duration)
