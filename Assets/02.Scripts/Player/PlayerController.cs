@@ -29,24 +29,18 @@ public class PlayerController : MonoBehaviour
 
     public event UnityAction<int> OnInvisibility;
 
-    public void Initialize(PlayerData data)
+    private void Start()
     {
-        this.data = data;
+        // 레벨 셀렉터에서 확정한 플레이어 데이터 (없으면 직렬화된 값 사용)
+        if (LevelSelector.SelectedPlayerData != null)
+        {
+            data = LevelSelector.SelectedPlayerData;
+        }
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
         attacks = data.PlayerAttacks.ToArray();
         power = data.InitialPower / 100;
-        // 튜토리얼처럼 레벨 없이 플레이어만 만드는 씬에서는 배율 1
-        var level = FindFirstObjectByType<LevelRunner>();
-        StatusManager.Instance.Initialize(
-            data.InitialHP,
-            data.InitialPower,
-            level != null ? level.LevelScoreMultiplyer : 1.0,
-            level != null ? level.LevelName : string.Empty);
-    }
 
-    private void Start()
-    {
         var deadzoneTr = GameObject.Find("Deadzone").transform;
         Vector2 min = deadzoneTr.Find("Min").position;
         Vector2 max = deadzoneTr.Find("Max").position;
