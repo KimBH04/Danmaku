@@ -80,6 +80,7 @@ public class PlayerController : MonoBehaviour
             if (!isInvisibility)
             {
                 Hit();
+                isInvisibility = true;
                 alive = false;
             }
         }
@@ -228,12 +229,14 @@ public class PlayerController : MonoBehaviour
 
             if (hp < 0)
             {
-                transform.position = new(0f, -7f);
+                StatusManager.GameOver();
             }
             else
             {
+                transform.position = new(0f, -7f);
                 power = data.InitialPower;
                 OnPowerChanged?.Invoke(power);
+                SetInvisivility(300);
             }
         }
     }
