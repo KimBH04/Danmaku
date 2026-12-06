@@ -28,6 +28,12 @@ public class DummyAds : MonoBehaviour
     };
     public bool useBidding;                        // 꺼짐: 워터폴 / 켜짐: 비딩
     public bool noFill;                            // 켜면 모든 네트워크가 광고 없음 (테스트용)
+    public bool alwaysFill;                        // 켜면 모든 네트워크가 항상 광고를 채움 (테스트용, noFill 이 우선)
+#if UNITY_EDITOR
+    bool AlwaysFill => alwaysFill;
+#else
+    bool AlwaysFill => false;                      // 빌드에서는 체크 여부와 상관없이 항상 꺼짐
+#endif
     public float askSeconds = 0.5f;                // 네트워크 한 곳에 물어보는 데 걸리는 시간
     public float interstitialSeconds = 3f;         // 전면 광고 길이
     public float rewardedSeconds = 5f;             // 보상형 광고 길이
@@ -40,7 +46,6 @@ public class DummyAds : MonoBehaviour
     int asked; float pickedPrice;                  // 마지막 Pick 의 결과
     bool showing, canClose, closed;
     string label = "";
-    float prevScale = 1f;
     EventSystem eventSystem;
 
     void Awake() { Instance = this; }
@@ -71,7 +76,7 @@ public class DummyAds : MonoBehaviour
         foreach (DummyNetwork n in networks)
         {
             asked++;
-            bool filled = !noFill && UnityEngine.Random.value < n.fillRate;
+            bool filled = !noFill && (AlwaysFill || UnityEngine.Random.value < n.fillRate);
             float price = n.eCPM * UnityEngine.Random.Range(0.5f, 1.5f);    // 같은 네트워크도 요청마다 값이 다름
             if (log) Debug.Log("    " + n.name + (filled ? " : $" + price.ToString("F1") : " : 광고 없음"));
             if (!filled) continue;
@@ -115,8 +120,8 @@ public class DummyAds : MonoBehaviour
 
     void Pause(bool on)
     {
-        if (on) { prevScale = Time.timeScale; Time.timeScale = 0f; eventSystem = EventSystem.current; }
-        else Time.timeScale = prevScale;
+        if (on) { GameManager.Instance.Pause(); eventSystem = EventSystem.current; }
+        else GameManager.Instance.Resume();
         AudioListener.pause = on;
         if (eventSystem != null) eventSystem.enabled = !on;    // 광고 뒤의 게임 버튼이 눌리지 않게
     }

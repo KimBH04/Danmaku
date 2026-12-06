@@ -52,7 +52,7 @@ public class PlayerController : MonoBehaviour
         }
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
-        HP = data.InitialHP;
+        HP = LevelSelector.WatchedAd ? MAX_HP : data.InitialHP;
         Power = data.InitialPower;
         attacks = data.PlayerAttacks.ToArray();
 
@@ -227,6 +227,7 @@ public class PlayerController : MonoBehaviour
             OnHPChanged?.Invoke(HP);
 
             OnPlayerDie?.Invoke();
+            StatusManager.PlayerDied();
 
             hitBombCoroutine = null;
 

@@ -70,6 +70,47 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     private static int adCount = 2;
 
+    /// <summary>전면 광고를 띄우기 위해 필요한 누적 게임 시간 (초)</summary>
+    private const float INTERSTITIAL_PLAY_TIME = 20f;
+    /// <summary>마지막 전면 광고 이후 누적된 게임 시간 (초, 정지 중에는 늘지 않음)</summary>
+    private static float interstitialPlayTime = 0f;
+    /// <summary>최초 사망에는 광고를 띄우지 않기 위한 플래그</summary>
+    private static bool isFirstDeath = true;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        interstitialPlayTime = 0f;
+        isFirstDeath = true;
+    }
+
+    private void FixedUpdate()
+    {
+        interstitialPlayTime += Time.fixedDeltaTime;
+    }
+
+    /// <summary>
+    /// 플레이어가 죽었을 때 호출합니다.<br/>
+    /// 최초 사망이 아니고 누적 게임 시간이 <see cref="INTERSTITIAL_PLAY_TIME"/>초 이상이면 전면 광고를 띄웁니다.
+    /// </summary>
+    public static void PlayerDied()
+    {
+        if (isFirstDeath)
+        {
+            isFirstDeath = false;
+            return;
+        }
+
+        if (interstitialPlayTime < INTERSTITIAL_PLAY_TIME || !DummyAds.Instance.IsInterstitialReady())
+        {
+            return;
+        }
+
+        interstitialPlayTime = 0f;
+        AdState.Instance.Count("interstitial");
+        DummyAds.Instance.ShowInterstitial(() => {});
+    }
+
     public void Initialize(double multi, string level)
     {
         TotalScore = 0;
@@ -108,19 +149,31 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     public void Retry()
     {
-        if (adCount-- > 0)
+        if (adCount > 0)
         {
-            Retry();
+            adCount--;
+            Retry(true);
         }
         else
         {
-            adCount = 2;
-            AdState.Instance.Count("interstitial");
-            DummyAds.Instance.ShowInterstitial(Retry);
+            AdState.Instance.Count("rewarded-retry");
+            DummyAds.Instance.ShowRewarded(earned =>
+            {
+                // 광고를 끝까지 봤을 때만 무료 횟수를 채움 (취소하면 다음에 눌러도 다시 광고)
+                if (!earned)
+                    return;
+
+                adCount = 2;
+                Retry(true);
+            });
         }
 
-        void Retry()
+        void Retry(bool earned)
         {
+            if (!earned)
+                return;
+
+            UIManager.Instance.CloseRetryPanel();
             Start();
             GameManager.Instance.Resume();
             FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include).transform.position = new Vector3(0f, -7f);
@@ -147,7 +200,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         SaveHighScore();
         if (adCount == 0)
         {
-            if (DummyAds.Instance.IsInterstitialReady())
+            if (DummyAds.Instance.IsRewardedReady())
             {
                 UIManager.Instance.SetRetryText("계속 하기 (광고 시청)");
             }

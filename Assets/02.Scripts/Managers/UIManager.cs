@@ -50,6 +50,8 @@ public class UIManager : SingletonBehaviour<UIManager>
     [SerializeField] private GameObject retryPanel;
     [SerializeField] private Button retryButton;
     [SerializeField] private TMP_Text retryText;
+    [SerializeField] private DOTweenAnimation retryPanelAnimation;
+    [SerializeField] private Button retryTitleButton;
 
     private Tween runFillAmount = null;
 
@@ -195,6 +197,17 @@ public class UIManager : SingletonBehaviour<UIManager>
     public void OpenRetryPanel()
     {
         retryPanel.SetActive(true);
+    }
+
+    /// <summary>
+    /// 리트라이 패널을 닫습니다. 패널 애니메이션을 재생하고, 닫히는 동안 두 버튼을 잠급니다.<br/>
+    /// (애니메이션이 끝나면 onComplete에서 패널을 끄고 계속 하기 버튼을 다시 켭니다)
+    /// </summary>
+    public void CloseRetryPanel()
+    {
+        retryPanelAnimation.DOPlay();
+        retryButton.interactable = false;
+        retryTitleButton.interactable = false;
     }
 
     public void SetRetryButtonInteractable(bool active)
