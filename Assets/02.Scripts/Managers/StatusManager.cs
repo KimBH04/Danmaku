@@ -8,6 +8,8 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     public const int MAX_HP = 500;
     /// <summary>파워 최대치 (백분율, 500 = 5.00)</summary>
     public const int MAX_POWER = 500;
+
+    [SerializeField] private PlayerController player;
     
     [SerializeField] private UnityEvent<int> updateCurrentScore;
 
@@ -91,12 +93,17 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     public void CalculateResultScore(int stageID)
     {
+        var level = LevelSelector.SelectedLevelData;
+        var hp = player.HP * 10;
+        var power = player.HP * 10;
         var stage = stageID * 10000;
-        var total = (int)(stage * scoreMultiplyer);
+        var total = (int)((hp + power + stage) * level.ScoreMultiplyer);
         AddScore(total);
 
+        UIManager.Instance.SetHPResultScore(hp);
+        UIManager.Instance.SetPowerResultScore(power);
         UIManager.Instance.SetStageResultScore(stage);
-        UIManager.Instance.SetLevelResultScore(levelName, scoreMultiplyer, total);
+        UIManager.Instance.SetLevelResultScore(level.name, level.ScoreMultiplyer, total);
     }
 
     public void Retry()

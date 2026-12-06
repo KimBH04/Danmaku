@@ -14,8 +14,8 @@ public class PlayerController : MonoBehaviour
 
     private float speed;
     private float slowSpeed;
-    private int hp = 0;
-    private int power = 0;
+    public int HP { get; private set; } = 0;
+    public int Power { get; private set; } = 0;
     private BurstData[] attacks;
 
     private Vector2 move;
@@ -52,12 +52,12 @@ public class PlayerController : MonoBehaviour
         }
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
-        hp = data.InitialHP;
-        power = data.InitialPower;
+        HP = data.InitialHP;
+        Power = data.InitialPower;
         attacks = data.PlayerAttacks.ToArray();
 
-        UIManager.Instance.SetHPSlider(hp / 100f);
-        UIManager.Instance.SetPowerSlider(power / 100f);
+        UIManager.Instance.SetHPSlider(HP / 100f);
+        UIManager.Instance.SetPowerSlider(Power / 100f);
 
         var deadzoneTr = GameObject.Find("Deadzone").transform;
         Vector2 min = deadzoneTr.Find("Min").position;
@@ -192,7 +192,7 @@ public class PlayerController : MonoBehaviour
         }
 
         atkCooldown = 5;
-        BulletManager.Instance.BulletPatternChain(attacks[power / 100].BulletPatterns, transform);
+        BulletManager.Instance.BulletPatternChain(attacks[Power / 100].BulletPatterns, transform);
         AudioManager.Instance.PlayOneShotSFX(Kind.PlayerShot);
     }
 
@@ -203,15 +203,15 @@ public class PlayerController : MonoBehaviour
     /// <param name="point">더할 체력 (백분율)</param>
     public void AddHP(int point)
     {
-        hp = Mathf.Clamp(hp + point, 0, MAX_HP);
-        OnHPChanged?.Invoke(hp);
+        HP = Mathf.Clamp(HP + point, 0, MAX_HP);
+        OnHPChanged?.Invoke(HP);
     }
 
     /// <param name="power">더할 파워 (백분율)</param>
     public void AddPower(int power)
     {
-        this.power = Mathf.Clamp(this.power + power, 0, MAX_POWER);
-        OnPowerChanged?.Invoke(this.power);
+        this.Power = Mathf.Clamp(this.Power + power, 0, MAX_POWER);
+        OnPowerChanged?.Invoke(this.Power);
     }
 
     public void Hit()
@@ -223,24 +223,24 @@ public class PlayerController : MonoBehaviour
         IEnumerator HitBomb()
         {
             yield return new WaitForFixedFrame(18);
-            hp -= 100;
-            OnHPChanged?.Invoke(hp);
+            HP -= 100;
+            OnHPChanged?.Invoke(HP);
 
             OnPlayerDie?.Invoke();
 
             hitBombCoroutine = null;
 
-            if (hp < 0)
+            if (HP < 0)
             {
                 StatusManager.GameOver();
-                hp = data.InitialHP;
-                OnHPChanged?.Invoke(hp);
+                HP = data.InitialHP;
+                OnHPChanged?.Invoke(HP);
             }
             //else
             {
                 transform.position = new(0f, -7f);
-                power = data.InitialPower;
-                OnPowerChanged?.Invoke(power);
+                Power = data.InitialPower;
+                OnPowerChanged?.Invoke(Power);
                 SetInvisivility(300);
             }
         }
@@ -248,13 +248,13 @@ public class PlayerController : MonoBehaviour
 
     public bool TryUsePower()
     {
-        if (power < 100)
+        if (Power < 100)
         {
             return false;
         }
 
-        power -= 100;
-        OnPowerChanged?.Invoke(power);
+        Power -= 100;
+        OnPowerChanged?.Invoke(Power);
 
         return true;
     }
