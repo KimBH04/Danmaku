@@ -95,7 +95,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     {
         var level = LevelSelector.SelectedLevelData;
         var hp = player.HP * 10;
-        var power = player.HP * 10;
+        var power = player.Power * 10;
         var stage = stageID * 10000;
         var total = (int)((hp + power + stage) * level.ScoreMultiplyer);
         AddScore(total);
