@@ -27,6 +27,14 @@ public class LevelSelector : MonoBehaviour
         SelectedPlayerData = null;
     }
 
+    private void Start()
+    {
+        // "시작할까요?" 오버레이 안에 스태미나 표시 생성
+        GameObject confirmArea = GameObject.Find("ConfirmArea");
+        if (confirmArea != null && !confirmArea.TryGetComponent<StaminaView>(out _))
+            confirmArea.AddComponent<StaminaView>();
+    }
+
     public void SelectLevel(int level)
     {
         Debug.Log(level switch
@@ -66,6 +74,13 @@ public class LevelSelector : MonoBehaviour
 
     public void Confirm()
     {
+        // 스태미나 1 사용, 부족하거나 아직 불러오지 못했으면 시작하지 않음
+        if (!Stamina.TryUse(1))
+        {
+            Debug.Log("스태미나 부족");
+            return;
+        }
+
         SelectedLevelData = levels[selectedLevel];
         SelectedPlayerData = playerDatas[selectedCharacter];
 
