@@ -78,6 +78,10 @@ public class LevelSelector : MonoBehaviour
         if (!Stamina.TryUse(1))
         {
             Debug.Log("스태미나 부족");
+
+            // 불러온 뒤인데 부적이 없으면 상점을 띄움 (이미 떠 있으면 다시 열지 않음)
+            if (Stamina.IsLoaded && !UnityEngine.SceneManagement.SceneManager.GetSceneByName("Shop").isLoaded)
+                GameManager.Instance.LoadSceneAdditive("Shop");
             return;
         }
 

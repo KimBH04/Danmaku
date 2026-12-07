@@ -101,6 +101,12 @@ public class StatusManager : SingletonBehaviour<StatusManager>
             return;
         }
 
+        // 광고 제거를 샀으면 전면 광고를 띄우지 않음
+        if (DummyIAP.IsOwned(ShopUI.NO_ADS))
+        {
+            return;
+        }
+
         if (interstitialPlayTime < INTERSTITIAL_PLAY_TIME || !DummyAds.Instance.IsInterstitialReady())
         {
             return;
@@ -149,7 +155,12 @@ public class StatusManager : SingletonBehaviour<StatusManager>
 
     public void Retry()
     {
-        if (adCount > 0)
+        if (DummyIAP.IsOwned(ShopUI.NO_ADS))
+        {
+            // 광고 제거를 샀으면 광고 없이 바로 계속
+            Retry(true);
+        }
+        else if (adCount > 0)
         {
             adCount--;
             Retry(true);
@@ -198,7 +209,11 @@ public class StatusManager : SingletonBehaviour<StatusManager>
         IsPlayerDie = true;
 
         SaveHighScore();
-        if (adCount == 0)
+        if (DummyIAP.IsOwned(ShopUI.NO_ADS))
+        {
+            UIManager.Instance.SetRetryText("계속 하기");
+        }
+        else if (adCount == 0)
         {
             if (DummyAds.Instance.IsRewardedReady())
             {
