@@ -12,7 +12,7 @@ using UnityEngine.Networking;
 public class Stamina : MonoBehaviour
 {
     public const int MAX = 5;
-    public const float REGEN_SECONDS = 60f; // 1 회복에 걸리는 시간 (1분)
+    public const float REGEN_SECONDS = 600f; // 1 회복에 걸리는 시간 (10분)
 
     private static readonly Lazy<string> DB_URL = new(() => Resources.Load<TextAsset>("dburl").text.Trim());
 
