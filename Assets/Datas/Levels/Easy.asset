@@ -16,3 +16,7 @@ MonoBehaviour:
   stages:
   - {fileID: 11400000, guid: 5ded89822d2340f59cace6c0f3025b92, type: 2}
   - {fileID: 11400000, guid: a72d451c350b4c269c7d41da7569d92b, type: 2}
+  - {fileID: 11400000, guid: ad5a1ba5f20c6ee32fc4c1a70c00a5cd, type: 2}
+  - {fileID: 11400000, guid: 1f4b97a9700e406031cc01bdde85f246, type: 2}
+  - {fileID: 11400000, guid: 056610a2067fa48edfad7391688d36fe, type: 2}
+  - {fileID: 11400000, guid: 88ab88b37a83108a38d6245b3a4adf8c, type: 2}

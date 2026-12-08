@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E5_BallR66
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uB208\uB369\uC774 \uB358\uC9C0\uAE30"
+  <SpellDescription>k__BackingField: "\uC606\uC5D0\uC11C \uB4E4\uC5B4\uC640 \uD070 \uB208\uB369\uC774\uB97C \uB450 \uBC88 \uB358\uC9C4\uB2E4. \uB208\uAC00\uB8E8\uAC00 \uD568\uAED8 \uD769\uB0A0\uB9B0\uB2E4."
+  <PresentHP>k__BackingField: 18
+  <TimeLimit>k__BackingField: 115
+  bursts:
+  - {fileID: 11400000, guid: 799664a3d3cf24031b63745814ef953c, type: 2}
+  - {fileID: 11400000, guid: 0d465e03989f4bedf8c4304301dab855, type: 2}
+  - {fileID: 11400000, guid: 7f6fad99ab17fbc7e3eaf76dc774f924, type: 2}
+  - {fileID: 11400000, guid: 0d465e03989f4bedf8c4304301dab855, type: 2}
+  - {fileID: 11400000, guid: 36e2d2262d615ca920123590e9e01471, type: 2}

@@ -1,0 +1,1889 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b719e80cc201b2a43b1bdfec3f134106, type: 3}
+  m_Name: E5_Boss2_Curtain
+  m_EditorClassIdentifier: Assembly-CSharp::BurstData
+  bulletPatterns:
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -4.787512, y: -3.089998}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 5.7375, y: -2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 5.7375, y: 2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 4.725, y: 3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 1.0125, y: 6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -1.0125, y: 6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -4.725, y: 3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -5.7375, y: 2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -5.7375, y: -2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -4.725, y: -3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: -1.0125, y: -6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 1.0125, y: -6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 1.012488, y: -1.9}
+      <InitialVelocity>k__BackingField: {x: 4.725, y: -3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.812488, y: -0.710002}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 3, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.4, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: -0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: 0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -3.221671, y: -1.432698}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 6.040527, y: 1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 3.897114, y: 4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 2.143413, y: 5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -2.143413, y: 5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -3.897114, y: 4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -6.040527, y: 1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -6.040527, y: -1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -3.897114, y: -4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: -2.143413, y: -5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 2.143413, y: -5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 3.897114, y: -4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 2.578329, y: -0.864149}
+      <InitialVelocity>k__BackingField: {x: 6.040527, y: -1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 8.378329, y: -2.634229}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 3, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.4, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: -0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: 0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -5.433088, y: -1.181833}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 5.7375, y: -2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 5.7375, y: 2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 4.725, y: 3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 1.0125, y: 6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -1.0125, y: 6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -4.725, y: 3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -5.7375, y: 2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -5.7375, y: -2.143413}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -4.725, y: -3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: -1.0125, y: -6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 1.0125, y: -6.040527}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0.366912, y: -2.945891}
+      <InitialVelocity>k__BackingField: {x: 4.725, y: -3.897114}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 6.166912, y: -2.348652}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 3, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.4, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: -0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: 0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 9.217969, y: -3.092429}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 6.040527, y: 1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 3.897114, y: 4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 0, y: 7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 0, y: 4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 2.143413, y: 5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -2.143413, y: 5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: 3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: 2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -3.897114, y: 4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -6.040527, y: 1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -6.040527, y: -1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -3.897114, y: -4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 0, y: -7.65}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 0, y: -4.05}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: -2.143413, y: -5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 2.143413, y: -5.7375}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 6.625094, y: -3.825}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 3.507403, y: -2.025}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 3.897114, y: -4.725}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: -2.382031, y: -1.879823}
+      <InitialVelocity>k__BackingField: {x: 6.040527, y: -1.0125}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: 6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: 3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -7.65, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -4.05, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: -2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 3.825, y: -6.625094}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: f73734b094c9beb40b5387f757704af1, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.95, g: 0.97, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 3.417969, y: -0.71277}
+      <InitialVelocity>k__BackingField: {x: 2.025, y: -3.507403}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 1dcf678ea1b061d222bfe60af22d0d27, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 3, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.4, y: 0}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: -0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 0
+  - <BulletData>k__BackingField: {fileID: 11400000, guid: 19bfa3df6a7a0b0419a416cd5e7559a9, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.5, g: 0.6, b: 1, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 2.897777, y: 0.776457}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+    <WaitForFrame>k__BackingField: 45
+  <PresentPosition>k__BackingField: {x: 0, y: 0}
+  <WaitForFrame>k__BackingField: 0

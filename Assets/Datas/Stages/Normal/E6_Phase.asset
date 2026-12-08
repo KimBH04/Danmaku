@@ -1,0 +1,587 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5709f5e13a7956459b4f976e611254f, type: 3}
+  m_Name: E6_Phase
+  m_EditorClassIdentifier: Assembly-CSharp::PhaseData
+  <EnemyChains>k__BackingField:
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 5dfdd2705628dc704a07424f972b79fe, type: 2}
+      <SpawnPosition>k__BackingField: {x: -6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 1629de1a5559781ff68ed7a59353e8a3, type: 2}
+      <SpawnPosition>k__BackingField: {x: -2, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 3e8c17cb45c6c23711291a32a4194663, type: 2}
+      <SpawnPosition>k__BackingField: {x: 2, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: b661b874f488f4c62ea0c81c4e19a3e8, type: 2}
+      <SpawnPosition>k__BackingField: {x: 6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 168
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: eaf05b703c061494870223c65e5923a0, type: 2}
+      <SpawnPosition>k__BackingField: {x: -10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 35f82e7ca26f445204020b73a0ea8b24, type: 2}
+      <SpawnPosition>k__BackingField: {x: 10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 290
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 40307cc617999471c26b64e6d0db5e2f, type: 2}
+      <SpawnPosition>k__BackingField: {x: -5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 8cd4105ae4421f2c108113308a3fed33, type: 2}
+      <SpawnPosition>k__BackingField: {x: 5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 280
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: db39f75b7fd376b22954dade968930fd, type: 2}
+      <SpawnPosition>k__BackingField: {x: -7, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 98a4f37db8d61c242ed3192da00c63ee, type: 2}
+      <SpawnPosition>k__BackingField: {x: -3.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: ecfb46b7a8290c966ce16bc06c3df2d8, type: 2}
+      <SpawnPosition>k__BackingField: {x: 0, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: e4931288fac0004210059b2eed4ddd23, type: 2}
+      <SpawnPosition>k__BackingField: {x: 3.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 3cc1d193637d55cb0389b994f76b5ca9, type: 2}
+      <SpawnPosition>k__BackingField: {x: 7, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 184
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 35f82e7ca26f445204020b73a0ea8b24, type: 2}
+      <SpawnPosition>k__BackingField: {x: 10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: eaf05b703c061494870223c65e5923a0, type: 2}
+      <SpawnPosition>k__BackingField: {x: -10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 270
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: b661b874f488f4c62ea0c81c4e19a3e8, type: 2}
+      <SpawnPosition>k__BackingField: {x: 6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 3e8c17cb45c6c23711291a32a4194663, type: 2}
+      <SpawnPosition>k__BackingField: {x: 2, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 1629de1a5559781ff68ed7a59353e8a3, type: 2}
+      <SpawnPosition>k__BackingField: {x: -2, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 5dfdd2705628dc704a07424f972b79fe, type: 2}
+      <SpawnPosition>k__BackingField: {x: -6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 178
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 40307cc617999471c26b64e6d0db5e2f, type: 2}
+      <SpawnPosition>k__BackingField: {x: -5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 8cd4105ae4421f2c108113308a3fed33, type: 2}
+      <SpawnPosition>k__BackingField: {x: 5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 300
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC2E0\uC804 \uC218\uD638 \uC694\uC815"
+      <Description>k__BackingField: "\uD558\uB298 \uB05D \uC2E0\uC804\uC758 \uBB38\uC744 \uC9C0\uD0A4\uB294 \uCEE4\uB2E4\uB780 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.85, b: 0.5, a: 1}
+      <Score>k__BackingField: 600
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: a14b87b024fd8a3c6c279ad20328909a, type: 2}
+      <SpawnPosition>k__BackingField: {x: 0, y: 11.5}
+      <DropPowerCount>k__BackingField: 5
+      <DropScoreCount>k__BackingField: 4
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 400
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 5dfdd2705628dc704a07424f972b79fe, type: 2}
+      <SpawnPosition>k__BackingField: {x: -6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: b661b874f488f4c62ea0c81c4e19a3e8, type: 2}
+      <SpawnPosition>k__BackingField: {x: 6, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 8116317c80f917e5f155f3bd36f7cc32, type: 2}
+      <SpawnPosition>k__BackingField: {x: -3, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 7c8fb22983b55a48b57a0b69b85654fb, type: 2}
+      <SpawnPosition>k__BackingField: {x: 3, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 24
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: ecfb46b7a8290c966ce16bc06c3df2d8, type: 2}
+      <SpawnPosition>k__BackingField: {x: 0, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 154
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: eaf05b703c061494870223c65e5923a0, type: 2}
+      <SpawnPosition>k__BackingField: {x: -10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC720\uC131 \uC694\uC815"
+      <Description>k__BackingField: "\uB5A8\uC5B4\uC9C0\uB294 \uBCC4\uC744 \uAE38\uB4E4\uC774\uB294 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 0.7, g: 0.8, b: 1, a: 1}
+      <Score>k__BackingField: 110
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 35f82e7ca26f445204020b73a0ea8b24, type: 2}
+      <SpawnPosition>k__BackingField: {x: 10.4, y: 9}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 300
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 40307cc617999471c26b64e6d0db5e2f, type: 2}
+      <SpawnPosition>k__BackingField: {x: -5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 0
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uC30D\uB465\uC774 \uC694\uC815"
+      <Description>k__BackingField: "\uB298 \uB458\uC774 \uD568\uAED8 \uB2E4\uB2C8\uB294 \uC2E0\uC804\uC758 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.7, b: 0.85, a: 1}
+      <Score>k__BackingField: 120
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 8cd4105ae4421f2c108113308a3fed33, type: 2}
+      <SpawnPosition>k__BackingField: {x: 5.5, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 2
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 300
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: db39f75b7fd376b22954dade968930fd, type: 2}
+      <SpawnPosition>k__BackingField: {x: -7, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 22
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 3cc1d193637d55cb0389b994f76b5ca9, type: 2}
+      <SpawnPosition>k__BackingField: {x: 7, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 22
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 83956a4514bcebe256c786b3b9f1dd7b, type: 2}
+      <SpawnPosition>k__BackingField: {x: -4, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 22
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 6e73e2641dbb56d78b23addb6d6a6256, type: 2}
+      <SpawnPosition>k__BackingField: {x: 4, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 22
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 09eb844d4d083fb9c91e196bf802deb8, type: 2}
+      <SpawnPosition>k__BackingField: {x: -1, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 22
+  - <EnemyPatterns>k__BackingField:
+    - <Type>k__BackingField: 0
+      <EnemyName>k__BackingField: "\uBCC4 \uC694\uC815"
+      <Description>k__BackingField: "\uBCC4\uBE5B\uC744 \uC811\uC5B4 \uBCC4 \uBAA8\uC591 \uD0C4\uC744 \uB9CC\uB4DC\uB294 \uC791\uC740 \uC694\uC815."
+      <EnemyColor>k__BackingField: {r: 1, g: 0.9, b: 0.6, a: 1}
+      <Score>k__BackingField: 70
+      <Body>k__BackingField: {fileID: 11400000, guid: 45e2a4b81c9c5c14b144f035143a27b8, type: 2}
+      <AniCon>k__BackingField: {fileID: 9100000, guid: dd316f17a072be04aaa14a0e0aed64a3, type: 2}
+      spells:
+      - {fileID: 11400000, guid: 36b48279d79232618dd237c4353ed8be, type: 2}
+      <SpawnPosition>k__BackingField: {x: 1, y: 11.5}
+      <DropPowerCount>k__BackingField: 2
+      <DropScoreCount>k__BackingField: 1
+      <WaitForFirstBurstFrame>k__BackingField: 0
+    <WaitForNextEmenyFrame>k__BackingField: 240
+  <WaitForFirstEmenyFrame>k__BackingField: 90
+  <Boss>k__BackingField:
+    <Type>k__BackingField: 2
+    <EnemyName>k__BackingField: "\uD558\uB298 \uC2E0\uC804\uC758 \uBCC4\uC9C0\uAE30 \uC740\uD558"
+    <Description>k__BackingField: "\uD558\uB298 \uB05D \uC2E0\uC804\uC5D0\uC11C \uBCC4\uC758 \uAE38\uC744 \uC9C0\uD0A4\uB294 \uBCC4\uC9C0\uAE30. \uC30D\uC131\uACFC \uC720\uC131\uC744 \uB9C8\uC74C\uB300\uB85C \uBD80\uB9B0\uB2E4."
+    <EnemyColor>k__BackingField: {r: 1, g: 0.92, b: 0.7, a: 1}
+    <Score>k__BackingField: 80000
+    <Body>k__BackingField: {fileID: 11400000, guid: a271055cf82852bdb0fad65c728d4612, type: 2}
+    <AniCon>k__BackingField: {fileID: 9100000, guid: 0a9fe0c649f3eb84e907f466fa4118a7, type: 2}
+    spells:
+    - {fileID: 11400000, guid: a15147646c26b8df63dfb523ccc7be3c, type: 2}
+    - {fileID: 11400000, guid: 70040f9205f26c9c7375ef2792b50df1, type: 2}
+    - {fileID: 11400000, guid: eac2f225fef1ebe0e75dbe0ed8f13338, type: 2}
+    <SpawnPosition>k__BackingField: {x: 0, y: 12}
+    <DropPowerCount>k__BackingField: 100
+    <DropScoreCount>k__BackingField: 100
+    <WaitForFirstBurstFrame>k__BackingField: 60

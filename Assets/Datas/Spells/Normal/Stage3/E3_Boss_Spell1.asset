@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E3_Boss_Spell1
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "[\uBC14\uB78C\uBD80] \uAC08\uB300 \uC0AC\uC774 \uBC14\uB78C\uAE38"
+  <SpellDescription>k__BackingField: "\uD2C8\uC774 \uD558\uB098\uBFD0\uC778 \uAC08\uB300 \uBCBD\uC774 \uB0B4\uB824\uC628\uB2E4. \uD2C8\uC740 \uBC14\uB78C\uC744 \uB530\uB77C \uC88C\uC6B0\uB85C \uD754\uB4E4\uB9B0\uB2E4."
+  <PresentHP>k__BackingField: 1380
+  <TimeLimit>k__BackingField: 3600
+  bursts:
+  - {fileID: 11400000, guid: e6019d60f52a055837c9d9e50cce7661, type: 2}
+  - {fileID: 11400000, guid: 62e1e55dc7f88df511903caf65cc2eea, type: 2}
+  - {fileID: 11400000, guid: d4c396389d16537f7bc70c75462cafec, type: 2}
+  - {fileID: 11400000, guid: 9f869309336d4da6b7ab332ab6fc2e21, type: 2}
+  - {fileID: 11400000, guid: db721c023f1702b5ad7c2c9baee591c4, type: 2}
+  - {fileID: 11400000, guid: 3b0996e4a0b2b44f5a9d448f94fa93f4, type: 2}
+  - {fileID: 11400000, guid: 10af71c7e4528423ed27b7a896a40492, type: 2}

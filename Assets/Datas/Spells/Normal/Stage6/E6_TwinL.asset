@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E6_TwinL
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uC5C7\uAC08\uB9AC\uB294 \uC904\uAE30"
+  <SpellDescription>k__BackingField: "\uC88C\uC6B0\uC5D0\uC11C \uBC18\uB300\uD3B8 \uC544\uB798\uB85C \uC904\uAE30\uB97C \uC3DC\uB2E4. \uB450 \uC904\uAE30\uAC00 \uD654\uBA74 \uAC00\uC6B4\uB370\uC11C \uC5C7\uAC08\uB824 X \uC790\uB97C \uADF8\uB9AC\uACE0, \uC870\uAE08\uC529 \uAC01\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+  <PresentHP>k__BackingField: 80
+  <TimeLimit>k__BackingField: 232
+  bursts:
+  - {fileID: 11400000, guid: e456e6941171a028c7d6e4a41e7354ef, type: 2}
+  - {fileID: 11400000, guid: 3a1d8cb69cf7d2a0240461211002d91d, type: 2}
+  - {fileID: 11400000, guid: a093c4e44d4db2c50fb5d6c4900a97c4, type: 2}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e022818946136f34dab5541ccc66ad4e, type: 3}
+  m_Name: E3_Stage
+  m_EditorClassIdentifier: Assembly-CSharp::StageData
+  <StageID>k__BackingField: 3
+  <StageTitle>k__BackingField: "Stage 3 - \uBC14\uB78C\uC758 \uAC08\uB300\uBC2D"
+  <BGM>k__BackingField: {fileID: 0}
+  <Phases>k__BackingField:
+  - {fileID: 11400000, guid: 7ea0f7141749b9f73f4f6e3201d4e53c, type: 2}

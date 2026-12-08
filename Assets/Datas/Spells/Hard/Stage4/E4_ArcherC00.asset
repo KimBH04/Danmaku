@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E4_ArcherC00
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uB418\uC3D8\uB294 \uD654\uC0B4"
+  <SpellDescription>k__BackingField: "\uBA48\uCDB0 \uC11C\uC11C \uAC19\uC740 \uD654\uC0B4 \uBD80\uCC44\uB97C \uBA87 \uBC88\uC774\uACE0 \uB2E4\uC2DC \uACA8\uB220 \uC3DC\uB2E4."
+  <PresentHP>k__BackingField: 35
+  <TimeLimit>k__BackingField: 122
+  bursts:
+  - {fileID: 11400000, guid: 8f6526d2db477b7c2d26a6cb14bb6dc8, type: 2}
+  - {fileID: 11400000, guid: 90149eb7c320b2441da788bcf9244184, type: 2}
+  - {fileID: 11400000, guid: a2c760fb718515f2b1676e21be55e2aa, type: 2}

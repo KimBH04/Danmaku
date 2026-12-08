@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E6_MeteorR
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uC3DF\uC544\uC9C0\uB294 \uC720\uC131"
+  <SpellDescription>k__BackingField: "\uC704\uCABD \uAD6C\uC11D\uC5D0 \uBA38\uBB3C\uBA70 \uBC18\uB300\uD3B8 \uC544\uB798\uB85C \uAF2C\uB9AC \uB2EC\uB9B0 \uC720\uC131\uC744 \uC3DF\uB294\uB2E4. \uC720\uC131\uC758 \uAC01\uB3C4\uB294 \uC870\uAE08\uC529 \uAC00\uD314\uB77C\uC9C4\uB2E4."
+  <PresentHP>k__BackingField: 70
+  <TimeLimit>k__BackingField: 221
+  bursts:
+  - {fileID: 11400000, guid: 85e7b6db4e8892961eca97ba6828b00e, type: 2}
+  - {fileID: 11400000, guid: 9bbc804096a87542babc999052f6afa6, type: 2}
+  - {fileID: 11400000, guid: fe92be859efa792c480a462a9f6921a4, type: 2}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E5_Crystal
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uC790\uB77C\uB098\uB294 \uB208\uACB0\uC815"
+  <SpellDescription>k__BackingField: "\uC81C\uC790\uB9AC\uC5D0\uC11C \uC721\uAC01 \uACA9\uC790 \uBAA8\uC591\uC73C\uB85C \uC790\uB77C\uB294 \uB208\uACB0\uC815\uC744 \uB3CC\uB824 \uAC00\uBA70 \uD37C\uB728\uB9B0\uB2E4."
+  <PresentHP>k__BackingField: 350
+  <TimeLimit>k__BackingField: 347
+  bursts:
+  - {fileID: 11400000, guid: 052c476c63c9c32fd1ca281abc2c692b, type: 2}
+  - {fileID: 11400000, guid: d470f7f94d6d1277909bad69e852de55, type: 2}
+  - {fileID: 11400000, guid: 260d7c77b8196f5d386479eccd965673, type: 2}

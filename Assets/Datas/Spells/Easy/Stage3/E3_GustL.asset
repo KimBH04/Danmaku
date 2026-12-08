@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E3_GustL
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uBC14\uB78C\uACB0 \uACB9\uD0C4"
+  <SpellDescription>k__BackingField: "\uBB3C\uACB0\uCE58\uB4EF \uD654\uBA74\uC744 \uAC74\uB108\uBA70 \uD50C\uB808\uC774\uC5B4\uB97C \uD5A5\uD574 \uC18D\uB3C4\uAC00 \uB2E4\uB978 \uD0C4\uC744 \uACB9\uCCD0 \uC3DC\uB2E4."
+  <PresentHP>k__BackingField: 15
+  <TimeLimit>k__BackingField: 150
+  bursts:
+  - {fileID: 11400000, guid: 16a5172b57f5520aec37321266a06000, type: 2}
+  - {fileID: 11400000, guid: 8e5faa4bc53694d2176880776d5cf4af, type: 2}
+  - {fileID: 11400000, guid: 552b177b1370cd2c92d9ad3c6d9eb860, type: 2}
+  - {fileID: 11400000, guid: f8ad7e487cad1be08dd110d62f520510, type: 2}
+  - {fileID: 11400000, guid: 8f8f9db535764320be37e2b1240fb58a, type: 2}
+  - {fileID: 11400000, guid: fda69e3a9cbae6d277c5f4f5f65806d0, type: 2}

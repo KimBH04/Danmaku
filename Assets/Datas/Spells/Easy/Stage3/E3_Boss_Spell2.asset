@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E3_Boss_Spell2
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "[\uB3CC\uAC1C\uBD80] \uD68C\uC624\uB9AC \uBC14\uB78C"
+  <SpellDescription>k__BackingField: "\uD718\uC5B4 \uB3CC\uBA74\uC11C \uC810\uC810 \uBE68\uB77C\uC9C0\uB294 \uACE0\uB9AC\uAC00 \uC5C7\uAC08\uB824 \uD68C\uC624\uB9AC\uB97C \uB9CC\uB4E0\uB2E4."
+  <PresentHP>k__BackingField: 1150
+  <TimeLimit>k__BackingField: 3600
+  bursts:
+  - {fileID: 11400000, guid: ccd14c4d0dbaeb44b58a3cae696c5f13, type: 2}
+  - {fileID: 11400000, guid: 9f9d8e1d8add8a779c4da3c602195c0d, type: 2}

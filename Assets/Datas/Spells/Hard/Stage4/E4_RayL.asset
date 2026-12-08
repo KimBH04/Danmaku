@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E4_RayL
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uB178\uC744\uBE5B \uC904\uAE30"
+  <SpellDescription>k__BackingField: "\uC606\uC5D0\uC11C \uB4E4\uC5B4\uC640 \uC9E7\uC740 \uBE5B\uC904\uAE30\uB97C \uBD80\uCC44\uAF34\uB85C \uC3D8\uBA70 \uBD80\uCC44\uB97C \uC870\uAE08\uC529 \uB3CC\uB9B0\uB2E4."
+  <PresentHP>k__BackingField: 80
+  <TimeLimit>k__BackingField: 218
+  bursts:
+  - {fileID: 11400000, guid: 8f181e93b15d0e47ebf2de37ed6abcba, type: 2}
+  - {fileID: 11400000, guid: df9de4b3d32d9d94408e28653fa3c84e, type: 2}
+  - {fileID: 11400000, guid: 48e1170401c85c299d02f585c2a07287, type: 2}

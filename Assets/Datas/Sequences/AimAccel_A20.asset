@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2731cb1dad138374ab19decc857b3c20, type: 3}
+  m_Name: AimAccel_A20
+  m_EditorClassIdentifier: Assembly-CSharp::SequenceBridge
+  sequences:
+  - {fileID: 11400000, guid: 668b79092cfe5d7da39b8fa01f7604f1, type: 2}
+  - {fileID: 11400000, guid: 1d45650f6e6272542450c955a3188009, type: 2}
+  frameBetweenSequence: 00000000

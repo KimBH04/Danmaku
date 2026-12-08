@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E6_Boss_Spell2
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "[\uC720\uC131\uBD80] \uC3DF\uC544\uC9C0\uB294 \uBCC4\uB625\uBCC4"
+  <SpellDescription>k__BackingField: "\uD558\uB298 \uB05D\uC5D0\uC11C \uAF2C\uB9AC \uB2EC\uB9B0 \uC720\uC131\uC774 \uBE44\uC2A4\uB4EC\uD788 \uC3DF\uC544\uC9C4\uB2E4. \uC720\uC131\uC774 \uC3DF\uC544\uC9C0\uB294 \uBC29\uD5A5\uC740 \uBB3C\uACB0\uB9C8\uB2E4 \uBC14\uB010\uB2E4."
+  <PresentHP>k__BackingField: 3600
+  <TimeLimit>k__BackingField: 3600
+  bursts:
+  - {fileID: 11400000, guid: 9fafdf6f9bfe60576dcdee5fea039d3f, type: 2}
+  - {fileID: 11400000, guid: 9321bfb07d21da939f90b82ebfeadbb6, type: 2}

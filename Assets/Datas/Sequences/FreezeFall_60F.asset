@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2731cb1dad138374ab19decc857b3c20, type: 3}
+  m_Name: FreezeFall_60F
+  m_EditorClassIdentifier: Assembly-CSharp::SequenceBridge
+  sequences:
+  - {fileID: 11400000, guid: 3eb8f3e36ecfc728f944e2ed3ac99d34, type: 2}
+  - {fileID: 11400000, guid: 08f561d63649519598ba0fddd6094885, type: 2}
+  frameBetweenSequence: 3c000000

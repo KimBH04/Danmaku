@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 727e9866015447a47bef3d31af6fd0e2, type: 3}
+  m_Name: E4_EchoR60
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCard
+  <SpellName>k__BackingField: "\uB418\uC6B8\uB9AC\uB294 \uACE0\uB9AC"
+  <SpellDescription>k__BackingField: "\uACE0\uB9AC\uB97C \uC3DC \uB4A4 \uAC19\uC740 \uACE0\uB9AC\uAC00 \uC810\uC810 \uB290\uB824\uC9C0\uBA70 \uBA54\uC544\uB9AC\uCE5C\uB2E4."
+  <PresentHP>k__BackingField: 40
+  <TimeLimit>k__BackingField: 115
+  bursts:
+  - {fileID: 11400000, guid: 3deaec4e8a659c24f8af6e6ace0010a8, type: 2}
+  - {fileID: 11400000, guid: 8dec4bf3ed1f42a2b89df85371101db5, type: 2}
+  - {fileID: 11400000, guid: 1008cc96377888a3232c43a7992d9fb2, type: 2}
