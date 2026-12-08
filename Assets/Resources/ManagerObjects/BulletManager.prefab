@@ -97,6 +97,16 @@ MonoBehaviour:
       <InitialTorqueDegree>k__BackingField: 0
     <BulletSequence>k__BackingField: {fileID: 11400000, guid: 2285cfe3efc34000a861de0012d299bf, type: 2}
     <WaitForFrame>k__BackingField: 0
+  <LifeItemPattern>k__BackingField:
+    <BulletData>k__BackingField: {fileID: 11400000, guid: c1f2a3b4d5e6478f9a0b1c2d3e4f5a61, type: 2}
+    <Damage>k__BackingField: 0
+    <InitialBullet>k__BackingField:
+      <BulletColor>k__BackingField: {r: 0.84313726, g: 0.48235294, b: 0.7294118, a: 1}
+      <InitialPosition>k__BackingField: {x: 0, y: 0}
+      <InitialVelocity>k__BackingField: {x: 1, y: 1}
+      <InitialTorqueDegree>k__BackingField: 0
+    <BulletSequence>k__BackingField: {fileID: 11400000, guid: 2285cfe3efc34000a861de0012d299bf, type: 2}
+    <WaitForFrame>k__BackingField: 0
   <DeadzoneMinTr>k__BackingField: {fileID: 1053474646256587283}
   <DeadzoneMaxTr>k__BackingField: {fileID: 1018401638279089337}
 --- !u!1 &7580212697783559103

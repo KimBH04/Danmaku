@@ -32,6 +32,12 @@ public class EnemyBoss : Enemy
 
     protected override void OnDie()
     {
+        // 마지막 스펠을 격파했을 때만 (시간 초과 제외) 1UP 아이템 하나
+        if (enemyHP <= 0)
+        {
+            BulletManager.Instance.SpawnLifeItem(transform);
+        }
+
         // 진행 중이던 패턴 이동 트윈을 멈추고 퇴장, 퇴장 중 파괴되면 트윈도 함께 정리
         transform.DOKill();
         transform.DOMoveY(15f, 3f)

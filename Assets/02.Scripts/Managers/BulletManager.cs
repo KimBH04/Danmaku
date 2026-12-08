@@ -14,6 +14,10 @@ public class BulletManager : SingletonBehaviour<BulletManager>
     [field: SerializeField]
     public BulletPattern ScoreItemPattern { get; private set; }
 
+    // 보스 처치 시 하나 떨어지는 1UP 아이템
+    [field: SerializeField]
+    public BulletPattern LifeItemPattern { get; private set; }
+
     [field: SerializeField, FormerlySerializedAs("deadzoneMinTr")]
     public Transform DeadzoneMinTr { get; private set; }
 
@@ -97,6 +101,11 @@ public class BulletManager : SingletonBehaviour<BulletManager>
     public void SpawnScoreItem(Transform presenter)
     {
         SpawnBullet(ScoreItemPattern, presenter);
+    }
+
+    public void SpawnLifeItem(Transform presenter)
+    {
+        SpawnBullet(LifeItemPattern, presenter);
     }
 
     public Coroutine BulletPatternChain(IEnumerable<BulletPattern> patterns, Transform presenter) =>

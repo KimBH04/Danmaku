@@ -162,6 +162,11 @@ public class PlayerController : MonoBehaviour
                     AddPower(1);
                     StatusManager.Instance.AddScore(100);
                 }
+                else if (bullet.Data.Tag == BulletTag.Life)
+                {
+                    // 1UP: 하트 한 칸 (1.00)
+                    AddHP(100);
+                }
                 else
                 {
                     StatusManager.Instance.AddScore(1000);
