@@ -12,6 +12,12 @@ public class SettingPanel : MonoBehaviour
     [SerializeField] private Toggle[] movementPositionToggle;
     [SerializeField] private Toggle[] aboveButtonToggle;
 
+    [Header("스틱 임계치")]
+    [SerializeField] private GameObject[] listViewObjects;
+    [SerializeField] private GameObject[] thresholdViewObjects;
+    [SerializeField] private Slider thresholdSlider;
+    [SerializeField] private StickThresholdPreview thresholdPreview;
+
     public void SetBGM(float volume)
     {
         AudioManager.Instance.SetBGMVolume(volume);
@@ -39,6 +45,26 @@ public class SettingPanel : MonoBehaviour
         currentSetting.Above = (Settings.AboveButton)aboveButton;
     }
 
+    public void OpenThresholdView()
+    {
+        thresholdPreview.SetMode(currentSetting.Mode);
+        SetThresholdView(true);
+    }
+
+    public void CloseThresholdView() => SetThresholdView(false);
+
+    private void SetThresholdView(bool open)
+    {
+        foreach (var o in listViewObjects) o.SetActive(!open);
+        foreach (var o in thresholdViewObjects) o.SetActive(open);
+    }
+
+    private void SetStickThreshold(float value)
+    {
+        currentSetting.StickThreshold = value;
+        thresholdPreview.SetThreshold(value);
+    }
+
     public void Apply()
     {
         GameManager.Instance.ApplySettings(currentSetting);
@@ -55,6 +81,14 @@ public class SettingPanel : MonoBehaviour
 
         bgmSlider.SetValueWithoutNotify(currentSetting.BGM);
         sfxSlider.SetValueWithoutNotify(currentSetting.SFX);
+
+        thresholdSlider.minValue = Settings.MinStickThreshold;
+        thresholdSlider.maxValue = Settings.MaxStickThreshold;
+        thresholdSlider.SetValueWithoutNotify(currentSetting.EffectiveStickThreshold);
+        currentSetting.StickThreshold = currentSetting.EffectiveStickThreshold;
+        thresholdPreview.SetThreshold(currentSetting.StickThreshold);
+        thresholdSlider.onValueChanged.AddListener(SetStickThreshold);
+        SetThresholdView(false);
 
         movementModeToggle[(int)currentSetting.Mode].isOn = true;
         movementPositionToggle[(int)currentSetting.Position].isOn = true;

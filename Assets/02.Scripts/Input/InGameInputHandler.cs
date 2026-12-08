@@ -15,6 +15,10 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
     public void InvokeOnMove(InputAction.CallbackContext context)
     {
         var move = context.ReadValue<Vector2>();
+        if (move.magnitude < GameManager.Instance.GameSettings.EffectiveStickThreshold)
+        {
+            move = Vector2.zero;
+        }
         OnMove?.Invoke(move);
         IsMoving.Invoke(move.sqrMagnitude > 1e-2f);
     }
