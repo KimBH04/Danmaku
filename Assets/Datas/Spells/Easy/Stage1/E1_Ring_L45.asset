@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellCard
   <SpellName>k__BackingField: "\uC774\uC2AC \uACE0\uB9AC"
   <SpellDescription>k__BackingField: "\uB0B4\uB824\uC640 \uB290\uB9B0 \uC6D0\uD615\uD0C4 14\uBC1C\uC744 \uC138 \uBC88 \uD37C\uB728\uB9B0 \uB4A4 \uB3CC\uC544\uAC04\uB2E4."
-  <PresentHP>k__BackingField: 90
+  <PresentHP>k__BackingField: 75
   <TimeLimit>k__BackingField: 228
   bursts:
-  - {fileID: 11400000, guid: 0c3e97b4ecec586c93ce41971c958ad1, type: 2}
-  - {fileID: 11400000, guid: d9bc7dc525745c87a097a804cd4536fc, type: 2}
-  - {fileID: 11400000, guid: 2fc2eab12eed5445bbe1c199c5fb5207, type: 2}
+  - {fileID: 11400000, guid: f70c6c2b13c64295a509e2357afdf38e, type: 2}
+  - {fileID: 11400000, guid: c6df4ae487b343268aa60834e576f594, type: 2}
+  - {fileID: 11400000, guid: bf5e2120cca74ce2b29c37756669bc1a, type: 2}

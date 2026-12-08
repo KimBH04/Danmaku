@@ -23,9 +23,9 @@ MonoBehaviour:
     <Body>k__BackingField: {fileID: 11400000, guid: a271055cf82852bdb0fad65c728d4612, type: 2}
     <AniCon>k__BackingField: {fileID: 9100000, guid: 0a9fe0c649f3eb84e907f466fa4118a7, type: 2}
     spells:
-    - {fileID: 11400000, guid: 7ace75e371cf53969829f9c203e153cf, type: 2}
-    - {fileID: 11400000, guid: 81c181c4b99657df916745eb99dd444d, type: 2}
-    - {fileID: 11400000, guid: 81e5b9b9201a585a8e282b6b0eaaadd8, type: 2}
+    - {fileID: 11400000, guid: 11c2fe6fcfef4f6c886987584eac164e, type: 2}
+    - {fileID: 11400000, guid: 787c6cd2d89e4d49b7f1ec7ef919d81f, type: 2}
+    - {fileID: 11400000, guid: 29560f2f787d46f79c2fe14f98b44312, type: 2}
     <SpawnPosition>k__BackingField: {x: 0, y: 12}
     <DropPowerCount>k__BackingField: 50
     <DropScoreCount>k__BackingField: 50
