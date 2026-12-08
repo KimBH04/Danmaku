@@ -73,6 +73,14 @@ public class PlayerController : MonoBehaviour
 
         OnHPChanged += hp => UIManager.Instance.SetHPSlider(hp / 100f);
         OnPowerChanged += power => UIManager.Instance.SetPowerSlider(power / 100f);
+        OnPowerChanged += _ => RefreshBombButton();
+        RefreshBombButton();
+    }
+
+    /// <summary>파워가 100 미만이거나 무적(폭탄 쿨다운) 중이면 폭탄 버튼을 비활성화합니다.</summary>
+    private void RefreshBombButton()
+    {
+        UIManager.Instance.SetBombInteractable(bombCooldown && Power >= 100);
     }
 
     private void FixedUpdate()
@@ -292,9 +300,11 @@ public class PlayerController : MonoBehaviour
             isInvisibility = true;
             bombCooldown = false;
             alive = true;
+            RefreshBombButton();
             yield return new WaitForFixedFrame(duration);
             isInvisibility = false;
             bombCooldown = true;
+            RefreshBombButton();
         }
     }
 }

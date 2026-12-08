@@ -120,6 +120,12 @@ public class UIManager : SingletonBehaviour<UIManager>
         bombButtons.ForEach(b => b.gameObject.SetActive(active));
     }
 
+    /// <summary>폭탄 버튼의 누를 수 있음 여부 (파워 부족·무적 중에는 false)</summary>
+    public void SetBombInteractable(bool interactable)
+    {
+        bombButtons.ForEach(b => { if (b != null) b.interactable = interactable; });
+    }
+
     /// <param name="hp">체력 소수 값 (0 ~ 4, 광고 보상 시 6)</param>
     public void SetHPSlider(float hp)
     {

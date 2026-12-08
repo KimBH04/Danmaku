@@ -16,6 +16,12 @@ public class TapButton : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        // 같은 오브젝트의 Button이 비활성(interactable = false)이면 무시
+        if (TryGetComponent<UnityEngine.UI.Selectable>(out var selectable) && !selectable.IsInteractable())
+        {
+            return;
+        }
+
         onTap.Invoke();
     }
 }
