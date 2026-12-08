@@ -16,6 +16,16 @@ public class PlayerAnimation : MonoBehaviour
 
     private Tween scaleTween;
 
+    [Header("피격 충격파")]
+    [SerializeField] private float hitWaveSpeed = 22.5f;          // 큰 원의 반지름 증가 속도 (유닛/초)
+    [SerializeField] private float hitWaveInnerStartRadius = 2f;       // 큰 원의 반지름이 이 값일 때 작은 원 출발
+    [SerializeField] private float hitWaveCatchRadius = 20f / 3f;      // 큰 원의 반지름이 이 값이 된 뒤
+    [SerializeField] private float hitWaveCatchDelay = 0.25f;     // 이 시간(초)이 지나면 작은 원이 큰 원을 따라잡음
+    [SerializeField] private float hitWaveAlpha = 0.5f;
+    [SerializeField] private int hitWaveSortingOrder = 100;
+
+    private static Sprite circleSprite;
+
     private void Start()
     {
         sprite = GetComponent<SpriteRenderer>();
@@ -68,6 +78,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void OnDieAnimation()
     {
+        PlayHitWave();
         scaleTween = transform.DOScale(new Vector3(0f, 2f, 1f), 0.3f).SetAutoKill(false);
         sprite.DOFade(0f, 0.3f).SetAutoKill(false);
     }
@@ -83,5 +94,60 @@ public class PlayerAnimation : MonoBehaviour
         scaleTween?.Kill();
         scaleTween = null;
         transform.localScale = Vector3.one;
+    }
+
+    // 흰 원이 퍼지고, 절반 시간 뒤 2배 속도의 원(마스크)이 따라와 흰 원을 완전히 덮으면 사라진다.
+    private void PlayHitWave()
+    {
+        var sprite = GetCircleSprite();
+        var root = new GameObject("HitWave");
+        root.transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+
+        var outerObj = new GameObject("Outer");
+        outerObj.transform.SetParent(root.transform, false);
+        outerObj.transform.localScale = Vector3.zero;
+        var outer = outerObj.AddComponent<SpriteRenderer>();
+        outer.sprite = sprite;
+        outer.color = new Color(1f, 1f, 1f, hitWaveAlpha);
+        outer.sortingOrder = hitWaveSortingOrder;
+        outer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+
+        var innerObj = new GameObject("Inner");
+        innerObj.transform.SetParent(root.transform, false);
+        innerObj.transform.localScale = Vector3.zero;
+        var inner = innerObj.AddComponent<SpriteMask>();
+        inner.sprite = sprite;
+
+        // 큰 원: 반지름 = speed * t, 작은 원: startTime에 출발해 catchTime에 큰 원과 같은 크기가 됨
+        float startTime = hitWaveInnerStartRadius / hitWaveSpeed;
+        float catchTime = hitWaveCatchRadius / hitWaveSpeed + hitWaveCatchDelay;
+        float finalDiameter = 2f * hitWaveSpeed * catchTime;
+        Vector3 full = new Vector3(finalDiameter, finalDiameter, 1f);
+        DOTween.Sequence()
+            .Append(outerObj.transform.DOScale(full, catchTime).SetEase(Ease.Linear))
+            .Insert(startTime, innerObj.transform.DOScale(full, catchTime - startTime).SetEase(Ease.Linear))
+            .SetLink(root)
+            .OnComplete(() => Destroy(root));
+    }
+
+    // 지름 1 유닛짜리 원 스프라이트를 런타임에 한 번 만들어 공유
+    private static Sprite GetCircleSprite()
+    {
+        if (circleSprite != null) return circleSprite;
+        const int size = 128;
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        var pixels = new Color32[size * size];
+        float r = size * 0.5f;
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            float dx = x + 0.5f - r, dy = y + 0.5f - r;
+            float a = Mathf.Clamp01(r - Mathf.Sqrt(dx * dx + dy * dy));
+            pixels[y * size + x] = new Color32(255, 255, 255, (byte)(a * 255));
+        }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        circleSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        return circleSprite;
     }
 }
