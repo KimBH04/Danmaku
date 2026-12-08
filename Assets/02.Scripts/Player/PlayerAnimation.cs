@@ -24,7 +24,19 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private float hitWaveAlpha = 0.5f;
     [SerializeField] private int hitWaveSortingOrder = 100;
 
+    [Header("무적 게이지")]
+    [SerializeField] private float gaugeWidth = 1.2f;
+    [SerializeField] private float gaugeHeight = 0.12f;
+    [SerializeField] private float gaugeOffsetY = -0.9f;
+
+    private GameObject gaugeRoot;
+    private SpriteRenderer gaugeFill;
+    private Vector3 gaugeFillBaseScale;
+    private int gaugeFramesTotal;
+    private int gaugeFramesLeft;
+
     private static Sprite circleSprite;
+    private static Sprite barSprite;
 
     private void Start()
     {
@@ -61,8 +73,68 @@ public class PlayerAnimation : MonoBehaviour
         });
     }
 
+    private void FixedUpdate()
+    {
+        if (gaugeRoot == null || !gaugeRoot.activeSelf) return;
+
+        gaugeFramesLeft--;
+        if (gaugeFramesLeft <= 0)
+        {
+            gaugeRoot.SetActive(false);
+            return;
+        }
+        gaugeFill.transform.localScale = new Vector3(
+            gaugeFillBaseScale.x * gaugeFramesLeft / gaugeFramesTotal, gaugeFillBaseScale.y, 1f);
+    }
+
+    // 플레이어 바로 아래에 무적 남은 시간을 보여주는 게이지 (자식 오브젝트, 런타임 생성)
+    private void ShowInvincibleGauge(int duration)
+    {
+        if (gaugeRoot == null)
+        {
+            gaugeRoot = new GameObject("InvincibleGauge");
+            gaugeRoot.transform.SetParent(transform, false);
+            gaugeRoot.transform.localPosition = new Vector3(-gaugeWidth * 0.5f, gaugeOffsetY, 0f);
+
+            var back = new GameObject("Back").AddComponent<SpriteRenderer>();
+            back.transform.SetParent(gaugeRoot.transform, false);
+            back.transform.localScale = new Vector3(gaugeWidth, gaugeHeight, 1f);
+            back.sprite = GetBarSprite();
+            back.color = new Color(0f, 0f, 0f, 0.6f);
+            back.sortingOrder = hitWaveSortingOrder;
+
+            var fill = new GameObject("Fill").AddComponent<SpriteRenderer>();
+            fill.transform.SetParent(gaugeRoot.transform, false);
+            fill.sprite = GetBarSprite();
+            fill.color = new Color(0.4f, 0.9f, 1f, 0.9f);
+            fill.sortingOrder = hitWaveSortingOrder + 1;
+            gaugeFill = fill;
+            // 채움은 폭 gaugeWidth 기준으로 스케일 (부모 스케일 대신 직접 지정)
+            fill.transform.localScale = Vector3.one;
+            gaugeFillBaseScale = new Vector3(gaugeWidth, gaugeHeight, 1f);
+        }
+
+        gaugeFramesTotal = Mathf.Max(1, duration);
+        gaugeFramesLeft = gaugeFramesTotal;
+        gaugeRoot.SetActive(true);
+        gaugeFill.transform.localScale = gaugeFillBaseScale;
+    }
+
+    // 왼쪽 피벗, 가로 1 유닛짜리 흰색 막대 스프라이트
+    private static Sprite GetBarSprite()
+    {
+        if (barSprite != null) return barSprite;
+        var tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+        tex.SetPixel(0, 0, Color.white);
+        tex.Apply();
+        barSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0f, 0.5f), 1f);
+        return barSprite;
+    }
+
     private void OnInvisibility(int duration)
     {
+        ShowInvincibleGauge(duration);
+
         float fadeTime = 0.1f;
         float time = duration / 60f - 0.5f;
         int loop = Mathf.FloorToInt(time / fadeTime);
