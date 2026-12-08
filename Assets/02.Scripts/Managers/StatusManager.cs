@@ -73,7 +73,7 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private static int adCount = 2;
 
     /// <summary>전면 광고를 띄우기 위해 필요한 누적 게임 시간 (초)</summary>
-    private const float INTERSTITIAL_PLAY_TIME = 20f;
+    private const float INTERSTITIAL_PLAY_TIME = 40f;
     /// <summary>마지막 전면 광고 이후 누적된 게임 시간 (초, 정지 중에는 늘지 않음)</summary>
     private static float interstitialPlayTime = 0f;
     /// <summary>최초 사망에는 광고를 띄우지 않기 위한 플래그</summary>
