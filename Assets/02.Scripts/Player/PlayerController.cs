@@ -7,8 +7,11 @@ using UnityEngine.Events;
 
 public class PlayerController : MonoBehaviour
 {
-    private const int MAX_HP = 500;
-    private const int MAX_POWER = 500;
+    private const int MAX_HP = StatusManager.MAX_HP;
+    private const int MAX_POWER = StatusManager.MAX_POWER;
+    /// <summary>광고 시청 보상: 체력·파워 각각 +2.00 (최대치도 그만큼 늘어남)</summary>
+    private const int AD_BONUS = StatusManager.AD_BONUS;
+
 
     [SerializeField] private PlayerData data;
 
@@ -52,8 +55,9 @@ public class PlayerController : MonoBehaviour
         }
         speed = data.Speed;
         slowSpeed = data.SlowSpeed;
-        HP = LevelSelector.WatchedAd ? MAX_HP : data.InitialHP;
-        Power = data.InitialPower;
+        int bonus = LevelSelector.WatchedAd ? AD_BONUS : 0;
+        HP = Mathf.Clamp(data.InitialHP, 0, MAX_HP) + bonus;
+        Power = Mathf.Clamp(data.InitialPower, 0, MAX_POWER) + bonus;
         attacks = data.PlayerAttacks.ToArray();
 
         UIManager.Instance.SetHPSlider(HP / 100f);
@@ -197,7 +201,7 @@ public class PlayerController : MonoBehaviour
         }
 
         atkCooldown = 5;
-        BulletManager.Instance.BulletPatternChain(attacks[Power / 100].BulletPatterns, transform);
+        BulletManager.Instance.BulletPatternChain(attacks[Mathf.Min(Power / 100, attacks.Length - 1)].BulletPatterns, transform);
         AudioManager.Instance.PlayOneShotSFX(Kind.PlayerShot);
     }
 
@@ -205,17 +209,26 @@ public class PlayerController : MonoBehaviour
 
     private Coroutine hitBombCoroutine = null;
 
+    /// <summary>
+    /// 회복·획득은 최대치(4)까지만 채웁니다. 광고 보상으로 이미 최대치를 넘었으면 더 늘지 않고, 줄어드는 건 그대로 줄어듭니다.
+    /// </summary>
+    private static int AddCapped(int current, int amount, int max)
+    {
+        int cap = Mathf.Max(current, max);
+        return Mathf.Clamp(current + amount, 0, cap);
+    }
+
     /// <param name="point">더할 체력 (백분율)</param>
     public void AddHP(int point)
     {
-        HP = Mathf.Clamp(HP + point, 0, MAX_HP);
+        HP = AddCapped(HP, point, MAX_HP);
         OnHPChanged?.Invoke(HP);
     }
 
     /// <param name="power">더할 파워 (백분율)</param>
     public void AddPower(int power)
     {
-        this.Power = Mathf.Clamp(this.Power + power, 0, MAX_POWER);
+        this.Power = AddCapped(this.Power, power, MAX_POWER);
         OnPowerChanged?.Invoke(this.Power);
     }
 
@@ -245,8 +258,12 @@ public class PlayerController : MonoBehaviour
             //else
             {
                 transform.position = new(0f, -7f);
-                Power = data.InitialPower;
-                OnPowerChanged?.Invoke(Power);
+                // 파워가 최대치(4) 이상이면 (광고 보상분 포함) 그대로 유지
+                if (Power < MAX_POWER)
+                {
+                    Power = data.InitialPower;
+                    OnPowerChanged?.Invoke(Power);
+                }
                 SetInvisivility(300);
             }
         }

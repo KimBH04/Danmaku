@@ -4,10 +4,12 @@ using UnityEngine.Events;
 
 public class StatusManager : SingletonBehaviour<StatusManager>
 {
-    /// <summary>체력 최대치 (백분율, 500 = 5.00)</summary>
-    public const int MAX_HP = 500;
-    /// <summary>파워 최대치 (백분율, 500 = 5.00)</summary>
-    public const int MAX_POWER = 500;
+    /// <summary>체력 최대치 (백분율, 400 = 4.00)</summary>
+    public const int MAX_HP = 400;
+    /// <summary>파워 최대치 (백분율, 400 = 4.00)</summary>
+    public const int MAX_POWER = 400;
+    /// <summary>광고 시청 보상: 체력·파워 각각 추가되는 양 (백분율, 최대치도 그만큼 늘어남)</summary>
+    public const int AD_BONUS = 200;
 
     [SerializeField] private PlayerController player;
     

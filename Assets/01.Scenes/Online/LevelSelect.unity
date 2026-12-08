@@ -2235,7 +2235,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uAD11\uACE0 \uC2DC\uCCAD \uD6C4 \uCD5C\uB300 \uCCB4\uB825\uC73C\uB85C
+  m_text: "\uAD11\uACE0 \uC2DC\uCCAD \uD6C4 \uCCB4\uB825 +2, \uD30C\uC6CC +2 \uB85C
     \uC2DC\uC791"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0db69f2e0cfd50f429aefc2c94b0eb19, type: 2}

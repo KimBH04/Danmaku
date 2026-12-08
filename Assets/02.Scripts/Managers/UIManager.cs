@@ -69,6 +69,15 @@ public class UIManager : SingletonBehaviour<UIManager>
         }
     }
 
+    /// <summary>
+    /// 마스크 이미지는 광고 보상까지 포함한 6칸 폭이라, 값 / (기본 최대치 + 광고 보너스) 로 채웁니다.
+    /// (기본 최대치 4칸이면 2/3)
+    /// </summary>
+    private static void FillResourceBar(Image mask, float value, int max)
+    {
+        mask.fillAmount = Mathf.Clamp01(value * 100f / (max + StatusManager.AD_BONUS));
+    }
+
     private void OnDestroy()
     {
         runFillAmount?.Kill();
@@ -111,16 +120,16 @@ public class UIManager : SingletonBehaviour<UIManager>
         bombButtons.ForEach(b => b.gameObject.SetActive(active));
     }
 
-    /// <param name="hp">체력 소수 값 (0 ~ 5)</param>
+    /// <param name="hp">체력 소수 값 (0 ~ 4, 광고 보상 시 6)</param>
     public void SetHPSlider(float hp)
     {
-        hpImgMask.fillAmount = Mathf.Clamp01(hp * 100f / StatusManager.MAX_HP);
+        FillResourceBar(hpImgMask, hp, StatusManager.MAX_HP);
     }
 
-    /// <param name="power">파워 소수 값 (0 ~ 5)</param>
+    /// <param name="power">파워 소수 값 (0 ~ 4, 광고 보상 시 6)</param>
     public void SetPowerSlider(float power)
     {
-        powerImgMask.fillAmount = Mathf.Clamp01(power * 100f / StatusManager.MAX_POWER);
+        FillResourceBar(powerImgMask, power, StatusManager.MAX_POWER);
     }
 
     public void SetScoreText(int score)
