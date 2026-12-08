@@ -524,6 +524,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -427
       objectReference: {fileID: 0}
+    - target: {fileID: 3438555311875753453, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 480
+      objectReference: {fileID: 0}
     - target: {fileID: 3516339735056448448, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
       propertyPath: m_ActionEvents.Array.size
       value: 14
@@ -5337,7 +5341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b67a212439d0825ba831c469e13b005, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelRunner
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 757d892d2018e78498cabce2e8412ae2, type: 2}
 --- !u!4 &810005003
 Transform:
   m_ObjectHideFlags: 0
@@ -5476,6 +5480,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d33d35ade9a09bf4491d6e9db8714711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
+  hitWaveSpeed: 22.5
+  hitWaveInnerStartRadius: 2
+  hitWaveCatchRadius: 6.6666665
+  hitWaveCatchDelay: 0.25
+  hitWaveAlpha: 0.5
+  hitWaveSortingOrder: 100
 --- !u!95 &826460203
 Animator:
   serializedVersion: 7
@@ -5486,7 +5496,7 @@ Animator:
   m_GameObject: {fileID: 826460201}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9f1c6b2d1e3d24c4c9ebf33ec1f0f8b9, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -5510,7 +5520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac5853dd59aeee647a06b827d0c2d458, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 804af04c807dc1348a2ec128ca416297, type: 2}
 --- !u!212 &826460205
 SpriteRenderer:
   serializedVersion: 2

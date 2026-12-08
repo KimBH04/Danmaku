@@ -159,9 +159,20 @@ public class UIManager : SingletonBehaviour<UIManager>
         bossRemainingSpellCountText.text = $"남은 스펠 수: {count}";
     }
 
+    // 남은 시간이 이 값(초) 이하면 타이머를 경고색으로 표시
+    private const float TIME_WARNING_SECONDS = 10f;
+    [SerializeField] private Color timeWarningColor = Color.red;
+    private Color? timeNormalColor;
+
     public void SetBossRemainingTime(float remaining)
     {
         bossRemainingTimeText.text = $"{remaining:0.00}";
+
+        // 원래 색은 처음 한 번만 기억 (다음 스펠에서 시간이 다시 차면 원래 색으로)
+        timeNormalColor ??= bossRemainingTimeText.color;
+        bossRemainingTimeText.color = remaining <= TIME_WARNING_SECONDS
+            ? timeWarningColor
+            : timeNormalColor.Value;
     }
 
     public void ResultBoardOn()
