@@ -87,6 +87,7 @@ public class LevelSelector : MonoBehaviour
 
         SelectedLevelData = levels[selectedLevel];
         SelectedPlayerData = playerDatas[selectedCharacter];
+        DummyAnalytics.Log("game_start", "level", SelectedLevelData.name, "character", SelectedPlayerData.name);
 
         GameManager.Instance.StartCoroutine(GameManager.Instance.LoadInGameScene());
         Debug.Log("시작");

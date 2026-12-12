@@ -252,6 +252,17 @@ public class PlayerController : MonoBehaviour
             HP -= 100;
             OnHPChanged?.Invoke(HP);
 
+            // 죽은 스테이지, 스테이지 시작 후 초, 위치, 게임 오버 여부 (튜토리얼에서 죽은 건 기록하지 않음)
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Tutorial")
+                DummyAnalytics.Log("player_die",
+                "level", LevelSelector.SelectedLevelData != null ? LevelSelector.SelectedLevelData.name : "",
+                "character", data.name,
+                "stage", StageRunner.CurrentStageID,
+                "seconds", StageRunner.CurrentStageID > 0 ? Time.time - StageRunner.StageStartTime : 0f,
+                "x", transform.position.x,
+                "y", transform.position.y,
+                "game_over", HP < 0);
+
             OnPlayerDie?.Invoke();
             StatusManager.PlayerDied();
 

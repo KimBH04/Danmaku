@@ -114,6 +114,7 @@ public class DummyAds : MonoBehaviour
         bool earned = !closed; label = "광고 끝"; canClose = true;   // 끝까지 봤는가
         while (!closed) yield return null;                     // 닫기 버튼을 기다림
         showing = false; Pause(false);
+        DummyAnalytics.Log("ad_watch", "type", rewarded ? "rewarded" : "interstitial", "earned", earned, "network", ad.name);
         if (rewarded) LoadRewarded(); else LoadInterstitial(); // 다음 광고를 미리 받음
         onClosed(earned);                                      // 게임 쪽 함수를 부름
     }

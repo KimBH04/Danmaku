@@ -24,6 +24,18 @@ public class StageRunner : MonoBehaviour
 
     private bool isRunning;
 
+    /// <summary>진행 중인 스테이지 번호 (스테이지 밖, 예: 튜토리얼이면 0)</summary>
+    public static int CurrentStageID { get; private set; }
+    /// <summary>진행 중인 스테이지를 시작한 <see cref="Time.time"/> (정지 중에는 흐르지 않음)</summary>
+    public static float StageStartTime { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        CurrentStageID = 0;
+        StageStartTime = 0f;
+    }
+
     public void Initialize(StageData stageData)
     {
         data = stageData;
@@ -42,6 +54,8 @@ public class StageRunner : MonoBehaviour
         IEnumerator RunStage()
         {
             isRunning = true;
+            CurrentStageID = data.StageID;
+            StageStartTime = Time.time;
             onStageStart.Invoke();
             foreach (var phase in data.Phases)
             {
@@ -91,6 +105,7 @@ public class StageRunner : MonoBehaviour
 
     private void OnDestroy()
     {
+        CurrentStageID = 0;
         onStageStart.RemoveAllListeners();
         onStageEnd.RemoveAllListeners();
     }

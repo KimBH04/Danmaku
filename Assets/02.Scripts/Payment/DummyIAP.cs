@@ -256,6 +256,8 @@ public class DummyIAP : MonoBehaviour
         screen = Screen_.None;
         Action<PurchaseResult> cb = callback; callback = null;
         Debug.Log("DummyIAP: 구매 " + result.productId + " → " + result.state + " " + result.transactionId + " " + result.message);
+        DummyAnalytics.Log("purchase", "product", result.productId, "state", result.state.ToString(),
+            "price", current != null ? current.price : "", "transaction", result.transactionId);
         if (cb != null) cb(result);                                // 게임 쪽 함수를 부름
     }
 

@@ -48,6 +48,7 @@ public class TutorialRunner : MonoBehaviour
 
     private void Awake()
     {
+        DummyAnalytics.Log("tutorial_enter");
         player = GameObject.Find("Player").transform;
         controller = player.GetComponent<PlayerController>();
     }

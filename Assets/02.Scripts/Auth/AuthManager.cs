@@ -25,6 +25,8 @@ public class AuthManager : MonoBehaviour
     public static void LogOut()
     {
         LastTime.LogOut();
+        DummyAnalytics.Log("logout");
+        DummyAnalytics.End();
         UID = Name = IdToken = string.Empty;
         GameManager.Instance.LoadScene("LogIn");
     }
@@ -59,6 +61,8 @@ public class AuthManager : MonoBehaviour
         Name = "Guest " + UID[..6];
 
         LastTime.LogIn();
+        DummyAnalytics.Init(UID, IdToken);
+        DummyAnalytics.Log("login", "returning", isSaved);
 
         stateText.text = "로그인 완료";
         GameManager.Instance.LoadScene("Title");

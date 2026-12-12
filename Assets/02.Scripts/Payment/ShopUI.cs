@@ -51,6 +51,7 @@ public class ShopUI : MonoBehaviour
             DummyIAP.Spend(coinCost, ok =>
             {
                 spending = false;
+                DummyAnalytics.Log("coin_spend", "amount", coinCost, "item", "stamina", "count", staminaAmount, "success", ok, "coins_left", DummyIAP.Coins);
                 if (ok)
                     Stamina.Add(staminaAmount);
                 else
