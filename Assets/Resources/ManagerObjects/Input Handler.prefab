@@ -146,6 +146,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: b0adf4bc-52ed-4fa4-8dee-1748d4912258
     m_ActionName: 'Player/Bomb[/Keyboard/x,/Keyboard/k]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5064865804511218209}
+        m_TargetAssemblyTypeName: InGameInputHandler, Assembly-CSharp
+        m_MethodName: InvokeOnPause
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0c1211eb-7139-4807-8776-a72f2b85d89f
+    m_ActionName: Player/Esc
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -163,3 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cadca8b4f29eaf0479fb522ee88eda54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+  IsMoving:
+    m_PersistentCalls:
+      m_Calls: []

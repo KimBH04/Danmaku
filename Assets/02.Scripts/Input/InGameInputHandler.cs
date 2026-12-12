@@ -8,6 +8,7 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
     public event UnityAction<Vector2> OnMove;
     public bool IsSlowMoving { get; private set; }
     public event UnityAction OnUseBomb;
+    public event UnityAction OnPause;
     public event UnityAction<Vector2> OnSwipe;
 
     [SerializeField] private UnityEvent<bool> IsMoving;
@@ -33,6 +34,15 @@ public class InGameInputHandler : SingletonBehaviour<InGameInputHandler>
         if (callback.started)
         {
             OnUseBomb?.Invoke();
+        }
+    }
+
+    /// <summary>Esc 액션 (일시 정지 열기·뒤로·닫기)</summary>
+    public void InvokeOnPause(InputAction.CallbackContext callback)
+    {
+        if (callback.started)
+        {
+            OnPause?.Invoke();
         }
     }
 
