@@ -264,12 +264,13 @@ public class PlayerController : MonoBehaviour
                 "game_over", HP < 0);
 
             OnPlayerDie?.Invoke();
-            StatusManager.PlayerDied();
 
             hitBombCoroutine = null;
 
             if (HP < 0)
             {
+                // 전면 광고는 목숨을 하나 잃을 때가 아니라 체력이 모두 닳았을 때만 검사
+                StatusManager.PlayerDied();
                 StatusManager.GameOver();
                 HP = data.InitialHP;
                 OnHPChanged?.Invoke(HP);

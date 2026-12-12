@@ -76,14 +76,11 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     private const float INTERSTITIAL_PLAY_TIME = 40f;
     /// <summary>마지막 전면 광고 이후 누적된 게임 시간 (초, 정지 중에는 늘지 않음)</summary>
     private static float interstitialPlayTime = 0f;
-    /// <summary>최초 사망에는 광고를 띄우지 않기 위한 플래그</summary>
-    private static bool isFirstDeath = true;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         interstitialPlayTime = 0f;
-        isFirstDeath = true;
     }
 
     private void FixedUpdate()
@@ -92,17 +89,11 @@ public class StatusManager : SingletonBehaviour<StatusManager>
     }
 
     /// <summary>
-    /// 플레이어가 죽었을 때 호출합니다.<br/>
-    /// 최초 사망이 아니고 누적 게임 시간이 <see cref="INTERSTITIAL_PLAY_TIME"/>초 이상이면 전면 광고를 띄웁니다.
+    /// 플레이어의 체력이 모두 닳아 게임 오버가 될 때 호출합니다. (목숨을 하나 잃을 때는 부르지 않음)<br/>
+    /// 누적 게임 시간이 <see cref="INTERSTITIAL_PLAY_TIME"/>초 이상이면 전면 광고를 띄웁니다. (최초 게임 오버 포함)
     /// </summary>
     public static void PlayerDied()
     {
-        if (isFirstDeath)
-        {
-            isFirstDeath = false;
-            return;
-        }
-
         // 광고 제거를 샀으면 전면 광고를 띄우지 않음
         if (DummyIAP.IsOwned(ShopUI.NO_ADS))
         {
