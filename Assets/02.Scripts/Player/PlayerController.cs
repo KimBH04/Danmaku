@@ -32,6 +32,11 @@ public class PlayerController : MonoBehaviour
 
     private readonly List<Bullet> itemParts = new();
 
+    /// <summary>이 높이(월드 y) 이상으로 올라가면 필드의 모든 아이템을 끌어온다</summary>
+    [SerializeField] private float autoCollectHeight = 4f;
+    /// <summary>끌어오는 중인 아이템 (선 아래로 내려가도 다 모일 때까지 계속 끌어옴)</summary>
+    private readonly HashSet<Bullet> collectingItems = new();
+
     private int atkCooldown = 0;
 
     public event UnityAction<int> OnInvisibility;
@@ -75,6 +80,43 @@ public class PlayerController : MonoBehaviour
         OnPowerChanged += power => UIManager.Instance.SetPowerSlider(power / 100f);
         OnPowerChanged += _ => RefreshBombButton();
         RefreshBombButton();
+
+        PlaceAutoCollectLine();
+    }
+
+    /// <summary>게임 영역 UI(RawImage)의 자식으로 미리 배치한 수집선 이미지. 실행 시 높이만 맞춘다</summary>
+    [SerializeField] private RectTransform autoCollectLine;
+
+    /// <summary>
+    /// 수집선 이미지를 월드 y = autoCollectHeight 에 해당하는 높이로 옮긴다.
+    /// (게임 카메라 뷰포트 → 부모 RawImage uvRect 보정 → 앵커 y)
+    /// </summary>
+    private void PlaceAutoCollectLine()
+    {
+        if (autoCollectLine == null)
+            return;
+
+        var gameArea = autoCollectLine.parent != null
+            ? autoCollectLine.parent.GetComponent<UnityEngine.UI.RawImage>()
+            : null;
+        if (gameArea == null)
+            return;
+
+        Camera gameCamera = null;
+        foreach (var cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        {
+            if (cam.targetTexture != null && cam.targetTexture == gameArea.texture) { gameCamera = cam; break; }
+        }
+        if (gameCamera == null)
+            return;
+
+        float viewportY = gameCamera.WorldToViewportPoint(new Vector3(0f, autoCollectHeight, 0f)).y;
+        Rect uv = gameArea.uvRect;
+        float normY = (viewportY - uv.y) / uv.height;
+
+        autoCollectLine.anchorMin = new Vector2(autoCollectLine.anchorMin.x, normY);
+        autoCollectLine.anchorMax = new Vector2(autoCollectLine.anchorMax.x, normY);
+        autoCollectLine.anchoredPosition = new Vector2(autoCollectLine.anchoredPosition.x, 0f);
     }
 
     /// <summary>파워가 100 미만이거나 무적(폭탄 쿨다운) 중이면 폭탄 버튼을 비활성화합니다.</summary>
@@ -158,10 +200,34 @@ public class PlayerController : MonoBehaviour
         {
             itemParts.ForEach(i => { if (i.IsAlive) i.Velocity = Vector2.down * 2f; });
             itemParts.Clear();
+            foreach (var i in collectingItems) { if (i.IsAlive) i.Velocity = Vector2.down * 2f; }
+            collectingItems.Clear();
             return;
         }
 
-        int cnt = BulletCollision.CheckAll(transform.position, BulletTag.Item, 3f, itemParts);
+        // 풀에서 재사용된 탄환(죽었거나 아이템이 아니게 된 것)은 제외
+        collectingItems.RemoveWhere(b => !b.IsAlive || (b.Data.Tag & BulletTag.Item) == 0);
+
+        if (transform.position.y >= autoCollectHeight)
+        {
+            var bullets = BulletManager.Instance.ActiveBullets;
+            for (int i = 0; i < bullets.Count; i++)
+            {
+                var b = bullets[i];
+                if (b.IsAlive && (b.Data.Tag & BulletTag.Item) != 0)
+                {
+                    collectingItems.Add(b);
+                }
+            }
+        }
+
+        BulletCollision.CheckAll(transform.position, BulletTag.Item, 3f, itemParts);
+        foreach (var b in collectingItems)
+        {
+            if (!itemParts.Contains(b)) itemParts.Add(b);
+        }
+
+        int cnt = itemParts.Count;
         for (int i = 0; i < cnt; i++)
         {
             var bullet = itemParts[i];

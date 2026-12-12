@@ -913,6 +913,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -382
       objectReference: {fileID: 0}
+    - target: {fileID: 6069394051440364199, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_Color.a
+      value: 0.1254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069394051440364199, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069394051440364199, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069394051440364199, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6092471680512032450, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
       propertyPath: player
       value: 
@@ -5852,6 +5868,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   data: {fileID: 11400000, guid: 804af04c807dc1348a2ec128ca416297, type: 2}
+  autoCollectHeight: 4.5
+  autoCollectLine: {fileID: 994987167}
 --- !u!212 &826460205
 SpriteRenderer:
   serializedVersion: 2
@@ -7065,6 +7083,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!224 &994987167 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1668982477501717129, guid: d98be2e007d7209498c615eb1e0e81ca, type: 3}
+  m_PrefabInstance: {fileID: 36106420}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &995427865
 GameObject:
   m_ObjectHideFlags: 0

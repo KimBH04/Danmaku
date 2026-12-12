@@ -16,6 +16,30 @@ public static class DeadzoneGizmos
         DrawDeadzone(player, PlayerDeadzoneColor, "Player Deadzone");
     }
 
+    private static readonly Color AutoCollectColor = new Color(1f, 0.85f, 0.2f, 1f);
+    private const float SCREEN_HALF_WIDTH = 8.9f;
+
+    // 이 높이 이상에서 필드의 모든 아이템을 끌어오는 수집선
+    [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
+    private static void DrawAutoCollectLine(PlayerController player, GizmoType gizmoType)
+    {
+        using var so = new SerializedObject(player);
+        var prop = so.FindProperty("autoCollectHeight");
+        if (prop == null)
+            return;
+
+        float y = prop.floatValue;
+        Color prev = Handles.color;
+        Handles.color = AutoCollectColor;
+        Handles.DrawAAPolyLine(2f,
+            new Vector3(-SCREEN_HALF_WIDTH, y),
+            new Vector3(SCREEN_HALF_WIDTH, y));
+
+        var style = new GUIStyle(EditorStyles.miniLabel) { normal = { textColor = AutoCollectColor } };
+        Handles.Label(new Vector3(-SCREEN_HALF_WIDTH, y), "Item Collect Line", style);
+        Handles.color = prev;
+    }
+
     [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
     private static void DrawBulletDeadzone(BulletManager manager, GizmoType gizmoType)
     {
