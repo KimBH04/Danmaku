@@ -92,11 +92,14 @@ def validate_events(events: list):
 ALL = "(전체 이벤트)"
 ALL_STAGES = "(전체 스테이지)"
 DEATH_EVENT = "player_die"
+BOMB_EVENT = "player_bomb"
+POSITION_EVENTS = (DEATH_EVENT, BOMB_EVENT)  # 위치 평면에 함께 그리는 이벤트
 # 게임 화면 범위 (InGame: x ±8.9, y ±10)와 평면 그리기 배율
 FIELD_X, FIELD_Y = 8.9, 10.0
 FIELD_W, FIELD_H = FIELD_X * 2, FIELD_Y * 2
 SCALE, PAD = 26, 14
 DOT_COLOR, GAME_OVER_COLOR = "#ffb347", "#ff4d4d"
+BOMB_COLOR, DEATH_BOMB_COLOR = "#5ad1ff", "#c77dff"  # 폭탄, 피격 직후 폭탄(after_hit)
 FIELD_BG = "#1e1e24"
 # 스테이지 타임라인 (seconds 는 스테이지 시작부터 잼). 모든 난이도·스테이지 데이터가 같음:
 #   요정 구간: WaitForFirstEmenyFrame + 체인별 (적 수 × WaitForNextEmenyFrame) = 3600프레임, 끝나면 보스 생성
@@ -122,7 +125,7 @@ def build_segments():
 
 SEGMENTS = build_segments()
 TIMELINE_SECONDS = SEGMENTS[-1][2]  # 시간 막대 최대값 = 마지막 스펠 끝
-FADE_SECONDS = 1.0  # 사망 시각 ±1초 동안 점이 나타났다 사라짐
+FADE_SECONDS = 1.0  # 사망·폭탄 시각 ±1초 동안 점이 나타났다 사라짐
 DOT_R = 5  # 점 반지름(픽셀)
 PLAY_INTERVAL_MS = 33  # 자동 재생 갱신 간격 (약 30fps)
 PLAY_SPEEDS = ("1x", "2x", "5x", "10x")
@@ -178,7 +181,7 @@ class App:
         self.table.column("#0", width=20, stretch=False)
         self.table.pack(side="left", fill="both", expand=True)
 
-        # 사망 이벤트 전용: 스테이지 목록과 사망 위치 평면 (player_die 를 고를 때만 보임)
+        # 위치 이벤트 전용: 스테이지 목록과 사망·폭탄 위치 평면 (player_die·player_bomb 을 고를 때만 보임)
         self.death_panel = tk.Frame(content)
         stage_bar = tk.Frame(self.death_panel)
         stage_bar.pack(fill="x")
@@ -191,7 +194,7 @@ class App:
             bg=FIELD_BG, highlightthickness=0,
         )
         self.field.pack(pady=(6, 0))
-        # 시간 막대: 스테이지 시작 후 초. 사망 시각 ±1초의 점만 페이드로 보임
+        # 시간 막대: 스테이지 시작 후 초. 사망·폭탄 시각 ±1초의 점만 페이드로 보임
         self.time = tk.DoubleVar(value=0.0)
         self.time_label = tk.Label(self.death_panel, anchor="w")
         self.time_label.pack(fill="x", pady=(6, 0))
@@ -216,9 +219,14 @@ class App:
         self.speed.pack(side="left", padx=(4, 0))
         self.play_job = None
         self.death_events = []
-        tk.Label(
-            self.death_panel, text="● 사망   ● 게임 오버   + 시작 위치 (0, -7)", fg="#555",
-        ).pack(anchor="w", pady=(4, 0))
+        legend = tk.Frame(self.death_panel)
+        legend.pack(anchor="w", pady=(4, 0))
+        for mark, color, text in (
+            ("●", DOT_COLOR, "사망"), ("●", GAME_OVER_COLOR, "게임 오버"),
+            ("◆", BOMB_COLOR, "폭탄"), ("◆", DEATH_BOMB_COLOR, "피격 직후 폭탄"), ("+", "#7fd4ff", "시작 위치 (0, -7)"),
+        ):
+            tk.Label(legend, text=mark, fg=color, bg=FIELD_BG).pack(side="left")
+            tk.Label(legend, text=text, fg="#555").pack(side="left", padx=(2, 10))
         self.events = []
         self.log.tag_config("ok", foreground="#1a7f37")
         self.log.tag_config("fail", foreground="#cf222e")
@@ -267,7 +275,7 @@ class App:
 
     def refresh_table(self):
         selected = self.view.get()
-        if selected == DEATH_EVENT:
+        if selected in POSITION_EVENTS:
             self.death_panel.pack(side="left", fill="y", padx=(10, 0))
             self.update_stage_list()
         else:
@@ -279,13 +287,19 @@ class App:
             self.show_event(selected)
 
     def update_stage_list(self):
-        """사망 이벤트의 스테이지 목록. 이전에 고른 스테이지가 남아 있으면 유지."""
-        counts = Counter(e.get("stage") for e in self.events if e["name"] == DEATH_EVENT)
-        stages = sorted((k for k in counts if isinstance(k, (int, float))), key=float)
-        labels = [f"{ALL_STAGES} ({sum(counts.values())}회)"]
-        labels += [f"스테이지 {format_value(k)} ({counts[k]}회)" for k in stages]
-        if None in counts:
-            labels.append(f"스테이지 없음 ({counts[None]}회)")
+        """사망·폭탄 이벤트의 스테이지 목록. 이전에 고른 스테이지가 남아 있으면 유지."""
+        deaths = Counter(e.get("stage") for e in self.events if e["name"] == DEATH_EVENT)
+        bombs = Counter(e.get("stage") for e in self.events if e["name"] == BOMB_EVENT)
+        keys = set(deaths) | set(bombs)
+        stages = sorted((k for k in keys if isinstance(k, (int, float))), key=float)
+
+        def count(d, b):
+            return f"(사망 {d} · 폭탄 {b})"
+
+        labels = [f"{ALL_STAGES} {count(sum(deaths.values()), sum(bombs.values()))}"]
+        labels += [f"스테이지 {format_value(k)} {count(deaths[k], bombs[k])}" for k in stages]
+        if None in keys:
+            labels.append(f"스테이지 없음 {count(deaths[None], bombs[None])}")
         current = self.stage.get().split(" (")[0]
         self.stage.config(values=labels)
         self.stage.set(next((l for l in labels if l.split(" (")[0] == current), labels[0]))
@@ -354,7 +368,7 @@ class App:
             self.play_job = self.field.after(PLAY_INTERVAL_MS, self.play_step)
 
     def draw_deaths(self, events: list = None):
-        """게임 화면 좌표(가운데 0, 위가 +y)의 사망 위치를 점으로. 시간 막대 시각 ±1초의 사망만 페이드로."""
+        """게임 화면 좌표(가운데 0, 위가 +y)의 사망(●)·폭탄(◆) 위치를 그린다. 시간 막대 시각 ±1초의 것만 페이드로."""
         if events is not None:
             self.death_events = events
         events = self.death_events
@@ -375,7 +389,7 @@ class App:
         sx, sy = to_canvas(0, -7)
         c.create_text(sx, sy, text="+", fill="#7fd4ff", font=("", 12, "bold"))
 
-        shown = 0
+        shown = Counter()
         for e in events:
             x, y = e.get("x"), e.get("y")
             if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (x, y)):
@@ -387,10 +401,17 @@ class App:
             if alpha <= 0:
                 continue
             px, py = to_canvas(max(-FIELD_X, min(FIELD_X, x)), max(-FIELD_Y, min(FIELD_Y, y)))
-            color = blend(GAME_OVER_COLOR if e.get("game_over") is True else DOT_COLOR, alpha)
-            c.create_oval(px - DOT_R, py - DOT_R, px + DOT_R, py + DOT_R, fill=color, outline="")
-            shown += 1
-        c.create_text(x0 + 4, y0 + 4, text=f"{shown}개", fill="#aaa", anchor="nw")
+            if e["name"] == BOMB_EVENT:
+                color = blend(DEATH_BOMB_COLOR if e.get("after_hit") is True else BOMB_COLOR, alpha)
+                r = DOT_R + 1
+                c.create_polygon(px, py - r, px + r, py, px, py + r, px - r, py, fill=color, outline="")
+            else:
+                color = blend(GAME_OVER_COLOR if e.get("game_over") is True else DOT_COLOR, alpha)
+                c.create_oval(px - DOT_R, py - DOT_R, px + DOT_R, py + DOT_R, fill=color, outline="")
+            shown[e["name"]] += 1
+        c.create_text(
+            x0 + 4, y0 + 4, text=f"사망 {shown[DEATH_EVENT]} · 폭탄 {shown[BOMB_EVENT]}", fill="#aaa", anchor="nw",
+        )
 
     def show_all(self):
         """이벤트 이름별 횟수와 세션 수."""
@@ -407,9 +428,10 @@ class App:
         """이벤트 하나의 매개변수별 값 분포. 값 종류가 많은 숫자는 최소·평균·최대로."""
         self.set_columns("매개변수", "값", "횟수")
         events = [e for e in self.events if e["name"] == name]
-        if name == DEATH_EVENT:
+        if name in POSITION_EVENTS:
             events = self.stage_filter(events)
-            self.draw_deaths(events)
+            # 평면에는 사망·폭탄을 함께 그림
+            self.draw_deaths(self.stage_filter([e for e in self.events if e["name"] in POSITION_EVENTS]))
         sessions = {e.get("session") for e in events}
         self.table.insert("", "end", values=("(전체)", f"세션 {len(sessions)}개", len(events)))
         keys = sorted({k for e in events for k in e} - {"name", "session", "time"})
