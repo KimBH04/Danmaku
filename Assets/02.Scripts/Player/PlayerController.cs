@@ -179,6 +179,17 @@ public class PlayerController : MonoBehaviour
                 AudioManager.Instance.PlayOneShotSFX(Kind.Bomb);
                 Camera.main.DOShakePosition(3f, 0.2f, 100);
 
+                // 폭탄 사용 스테이지, 스테이지 시작 후 초, 위치, 피격 직후 사용(데스밤) 여부 (튜토리얼은 기록하지 않음)
+                if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Tutorial")
+                    DummyAnalytics.Log("player_bomb",
+                    "level", LevelSelector.SelectedLevelData != null ? LevelSelector.SelectedLevelData.name : "",
+                    "character", data.name,
+                    "stage", StageRunner.CurrentStageID,
+                    "seconds", StageRunner.CurrentStageID > 0 ? Time.time - StageRunner.StageStartTime : 0f,
+                    "x", transform.position.x,
+                    "y", transform.position.y,
+                    "after_hit", hitBombCoroutine != null);
+
                 if (hitBombCoroutine != null)
                 {
                     StopCoroutine(hitBombCoroutine);
