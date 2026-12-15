@@ -89,10 +89,18 @@ public class ScoreSummit : MonoBehaviour
             {
                 se ??= Array.Empty<ScoreEntry>();
                 entries.Clear();
-                ScoreEntry[] destination = new ScoreEntry[10];
-                Array.Copy(se, destination, Mathf.Min(se.Length, 10));
-                entries.AddRange(destination);
+                // 서버는 UID 순으로 돌려주므로 전체를 점수 순으로 정렬한 뒤 상위 10개를 고름
+                // (빈 칸은 이름 없는 항목으로 채워 정렬 시 맨 뒤로 감)
+                entries.AddRange(se);
                 entries.Sort();
+                if (entries.Count > 10)
+                {
+                    entries.RemoveRange(10, entries.Count - 10);
+                }
+                while (entries.Count < 10)
+                {
+                    entries.Add(default);
+                }
 
                 DisplayEntries();
             }));
