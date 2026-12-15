@@ -5864,7 +5864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   data: {fileID: 11400000, guid: 804af04c807dc1348a2ec128ca416297, type: 2}
-  autoCollectHeight: 4.5
+  autoCollectHeight: 3.5
   autoCollectLine: {fileID: 994987167}
 --- !u!212 &826460205
 SpriteRenderer:
