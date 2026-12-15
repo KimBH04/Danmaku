@@ -76,8 +76,44 @@ public class AudioManager : SingletonBehaviour<AudioManager>
             return;
         }
 
+        // 같은 종류가 이미 MAX_VOICES_PER_KIND개 재생 중이면 건너뜀 (탄이 많을 때 가상 채널 고갈 방지)
+        double now = AudioSettings.dspTime;
+        var ends = playingEnds[(int)kind];
+        int slot = -1;
+        for (int i = 0; i < MAX_VOICES_PER_KIND; i++)
+        {
+            if (ends[i] <= now)
+            {
+                slot = i;
+                break;
+            }
+        }
+        if (slot < 0)
+        {
+            return;
+        }
+
+        float pitch = Mathf.Max(0.01f, Mathf.Abs(sfxSource.pitch));
+        ends[slot] = now + clip.length / pitch;
+
         isPlayedInFrame[(int)kind] = true;
         sfxSource.PlayOneShot(clip);
+    }
+
+    /// <summary>한 종류의 효과음이 동시에 재생될 수 있는 최대 개수</summary>
+    private const int MAX_VOICES_PER_KIND = 4;
+
+    /// <summary>종류별로 재생 중인 소리가 끝나는 dspTime</summary>
+    private readonly double[][] playingEnds = CreatePlayingEnds();
+
+    private static double[][] CreatePlayingEnds()
+    {
+        var arr = new double[10][];
+        for (int i = 0; i < arr.Length; i++)
+        {
+            arr[i] = new double[MAX_VOICES_PER_KIND];
+        }
+        return arr;
     }
 
     protected override void Awake()

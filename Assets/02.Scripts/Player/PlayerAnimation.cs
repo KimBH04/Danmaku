@@ -63,6 +63,14 @@ public class PlayerAnimation : MonoBehaviour
         controller.OnInvisibility += OnInvisibility;
     }
 
+    // 피격·무적 트윈은 AutoKill이 꺼져 있거나 길게 반복되므로, 파괴될 때(씬 전환 등) 직접 끈다
+    private void OnDestroy()
+    {
+        DOTween.Kill(transform);
+        if (sprite != null)
+            DOTween.Kill(sprite);
+    }
+
     private void ChangeAnimationOnMove(Vector2 move)
     {
         animator.SetInteger(HashRight, move.x switch
