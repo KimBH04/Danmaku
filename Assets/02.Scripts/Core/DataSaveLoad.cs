@@ -60,12 +60,37 @@ public static class DataSaveLoad
 
     public static IEnumerator PostScore(int score, Action<bool> onDone)
     {
+        // ID 토큰은 1시간 뒤 만료되므로 업로드 전에 필요하면 갱신
+        bool tokenOk = false;
+        yield return AuthManager.EnsureToken(false, ok => tokenOk = ok);
+        if (!tokenOk)
+        {
+            onDone?.Invoke(false);
+            yield break;
+        }
+
         string url = DB_URL.Value + "/scores/" + AuthManager.UID + ".json?auth=" + AuthManager.IdToken;
         UnityWebRequest get = UnityWebRequest.Get(url);
         yield return get.SendWebRequest();
 
+        // 토큰이 거부되면(만료 등) 한 번 강제로 갱신하고 다시 시도
+        if (get.responseCode == 401)
+        {
+            yield return AuthManager.EnsureToken(true, ok => tokenOk = ok);
+            if (!tokenOk)
+            {
+                onDone?.Invoke(false);
+                yield break;
+            }
+
+            url = DB_URL.Value + "/scores/" + AuthManager.UID + ".json?auth=" + AuthManager.IdToken;
+            get = UnityWebRequest.Get(url);
+            yield return get.SendWebRequest();
+        }
+
         if (get.result != UnityWebRequest.Result.Success)
         {
+            Debug.LogWarning($"점수 조회 실패: [{get.responseCode}] {get.error}");
             onDone?.Invoke(false);
             yield break;
         }
